@@ -3,45 +3,337 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PitchPop makes vocal pitch visible. Record, replay, compare, and understand every note.">
-  <title>PitchPop — See Your Voice in Pitch</title>
+  <title>PitchPop — Real-Time Vocal Pitch Monitor &amp; 22-Stage Ear Training for iPhone</title>
+  <meta name="description" content="PitchPop is an iPhone real-time vocal pitch monitor, practice recorder, and 22-stage Vocal Academy (98 guided lessons). Powered by on-device Core ML. Stage 1 free; optional $9.99 one-time Pro unlock with zero subscriptions.">
+  <meta name="apple-itunes-app" content="app-id=6801956244">
+  <link rel="canonical" href="https://ahriy.github.io/pitchpop/">
+  <link rel="icon" type="image/png" href="/pitchpop/assets/img/icon-256.png">
+  <link rel="apple-touch-icon" href="/pitchpop/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PitchPop">
+  <meta property="og:title" content="PitchPop — Real-Time Vocal Pitch Monitor &amp; 22-Stage Vocal Academy">
+  <meta property="og:description" content="See every note, cent deviation, and solfege syllable in real time on iPhone. Includes Stage 1 (3 lessons + 1 warm-up) free and an optional $9.99 one-time Pro unlock—no subscriptions.">
+  <meta property="og:url" content="https://ahriy.github.io/pitchpop/">
+  <meta property="og:image" content="https://ahriy.github.io/pitchpop/assets/img/og-pitchpop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PitchPop — Vocal Pitch Monitor &amp; Ear Training for iPhone">
+  <meta name="twitter:description" content="Real-time Core ML pitch monitor, 98 guided singing lessons, 4 daily warm-ups, 88-key piano &amp; wired Ear Monitor. No subscriptions.">
+  <meta name="twitter:image" content="https://ahriy.github.io/pitchpop/assets/img/og-pitchpop.jpg">
   <link rel="stylesheet" href="/pitchpop/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PitchPop",
+        "operatingSystem": "iOS",
+        "applicationCategory": "MusicApplication",
+        "url": "https://ahriy.github.io/pitchpop/",
+        "downloadUrl": "https://apps.apple.com/app/id6801956244",
+        "image": "https://ahriy.github.io/pitchpop/assets/img/icon-256.png",
+        "screenshot": [
+          "https://ahriy.github.io/pitchpop/assets/img/shot-monitor.webp",
+          "https://ahriy.github.io/pitchpop/assets/img/shot-path.webp",
+          "https://ahriy.github.io/pitchpop/assets/img/shot-feedback.webp",
+          "https://ahriy.github.io/pitchpop/assets/img/shot-warmup.webp",
+          "https://ahriy.github.io/pitchpop/assets/img/shot-compare.webp",
+          "https://ahriy.github.io/pitchpop/assets/img/shot-piano.webp"
+        ],
+        "description": "Real-time vocal pitch monitor, singing practice recorder, wired ear monitor, and 22-stage Vocal Academy (98 lessons across 4 units) powered by on-device Core ML pitch tracking on iPhone.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free download with unlimited real-time pitch monitoring, recording, replay, audio import, Stage 1 (3 guided lessons), and 1 daily warm-up. Optional PitchPop Pro lifetime unlock is a one-time $9.99 USD in-app purchase (no subscriptions)."
+        },
+        "featureList": [
+          "Real-time vocal pitch monitor with note name, Hz frequency, cent deviation, vibrato trace, and Do-Re-Mi solfege",
+          "On-device Core ML pitch detection resistant to octave jumps",
+          "22-stage Vocal Academy with 98 guided pitch and ear-training lessons",
+          "4 daily vocal warm-ups with real-time glide and breath stability tracking",
+          "88-key Free Play Piano and Auto Loop phrase drilling",
+          "Studio, Live, and Radio vocal effects plus wired Real-Time Ear Monitor",
+          "A/B vocal take comparison and Core ML vocal-to-MIDI export",
+          "100% on-device audio processing with no account and no advertising"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Zhe Liu",
+          "email": "mytacat@gmail.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does PitchPop include for free vs. PitchPop Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free access includes the real-time Core ML vocal pitch monitor (notes, Hz, cents, vibrato, solfege), recording and replay scrubbing, audio import, original audio and pitch video export, all 3 lessons (9 exercises) of Stage 1 with comfortable-range key transposition, 1 daily warm-up, plus short previews of Voice Effects (10 seconds per take) and wired Ear Monitor (15 seconds per take). Optional PitchPop Pro is a single one-time in-app purchase ($9.99 USD in the US, no subscription) that unlocks Stages 2–22 (95 lessons), 3 additional daily warm-ups, full-length Voice Effects and enhanced exports, unlimited wired Ear Monitor, 88-Key Free Play Piano, Auto Loop, A/B Take Comparison, and MIDI tools."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does PitchPop require a monthly or yearly subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PitchPop has zero recurring subscriptions. PitchPop Pro is a single optional one-time non-consumable purchase tied to your Apple Account that can be restored anytime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PitchPop avoid noisy octave jumps in pitch detection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PitchPop runs a local Core ML pitch-tracking model directly on your iPhone alongside acoustic signal analysis, keeping real-time note names, frequency (Hz), and cent graphs stable on breathy vocals, vibrato, and register shifts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my singing recordings uploaded to a server or used to train AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All pitch analysis, vocal effects, and MIDI transcription run locally on your iPhone. Recordings stay on your device (with optional private Apple iCloud Sync you control) and are never uploaded to a developer server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="shell">
-    <nav>
-      <a class="brand" href="/pitchpop/"><span class="brand-mark"></span>PitchPop</a>
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="/pitchpop/">
+        <img class="brand-mark" src="/pitchpop/assets/img/icon-256.png" alt="PitchPop app icon" width="32" height="32">
+        <span>PitchPop</span>
+      </a>
       <div class="nav-links">
+        <a class="active" href="/pitchpop/">Home</a>
+        <a href="/pitchpop/vocal-pitch-monitor/">Pitch Monitor</a>
+        <a href="/pitchpop/singing-lessons/">98 Lessons</a>
+        <a href="/pitchpop/no-subscription/">Pricing</a>
         <a href="/pitchpop/support/">Support</a>
         <a href="/pitchpop/privacy/">Privacy</a>
       </div>
     </nav>
+
     <main>
       <section class="hero">
-        <div class="eyebrow">Visual pitch practice for iPhone</div>
-        <h1>See your voice in pitch.</h1>
-        <p class="lead">PitchPop turns every vocal take into a clear piano-roll canvas. Record in real time, replay every phrase, organize your practice, and compare two performances note by note.</p>
-        <div class="actions">
-          <a class="button primary" href="/pitchpop/support/">Get support</a>
-          <a class="button" href="/pitchpop/privacy/">Read our privacy policy</a>
+        <div class="hero-split">
+          <div>
+            <div class="eyebrow">iPhone · Core ML Pitch Monitor &amp; Vocal Academy</div>
+            <h1>See every note your voice sings.</h1>
+            <p class="lead">
+              PitchPop is a real-time vocal pitch monitor, singing recorder, and <strong>22-stage Vocal Academy (98 guided lessons)</strong> built for singers who want clear visual feedback—without accounts, ads, or monthly subscriptions.
+            </p>
+            <div class="trust-row">
+              <span class="pill mint">Stage 1 Free (3 Lessons + 1 Warm-up)</span>
+              <span class="pill">$9.99 One-Time Pro · No Subscription</span>
+              <span class="pill">100% On-Device Audio</span>
+            </div>
+            <div class="actions">
+              <a class="button primary" href="https://apps.apple.com/app/id6801956244" target="_blank" rel="noopener">Download on the App Store</a>
+              <a class="button" href="/pitchpop/singing-lessons/">Explore 98 Lessons →</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="shot-frame">
+              <img src="/pitchpop/assets/img/shot-monitor.webp" alt="PitchPop real-time vocal pitch monitor showing A3 note, 217.6 Hz, cents meter, piano roll curve, and Do-Re-Mi solfege" width="600" height="1298">
+            </div>
+            <div class="shot-frame offset">
+              <img src="/pitchpop/assets/img/shot-path.webp" alt="PitchPop 22-stage Vocal Academy linear progression path with Unit 01 Music Theory and Pitch" width="600" height="1298">
+            </div>
+          </div>
         </div>
       </section>
-      <section>
-        <h2>Designed for focused practice</h2>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="eyebrow">Why singers switch to PitchPop</div>
+          <h2>Built like an instrument tuner meets a conservatory studio.</h2>
+          <p>Most vocal apps either show jittery tuner needles or lock basic practice behind $15–$30/month subscriptions. PitchPop combines studio-grade local pitch tracking with a transparent, one-time unlock.</p>
+        </div>
+
         <div class="grid">
-          <article class="card"><div class="accent"></div><h3>Record and see</h3><p>Follow detected notes, frequency, cents deviation, pitch curves, and waveform together.</p></article>
-          <article class="card"><div class="accent"></div><h3>Replay and inspect</h3><p>Zoom into the timeline and hear exactly what happened in each phrase.</p></article>
-          <article class="card"><div class="accent"></div><h3>Compare takes</h3><p>Layer two saved performances, align their first notes, and switch playback instantly.</p></article>
+          <article class="card">
+            <div class="accent"></div>
+            <h3>On-device Core ML pitch curve</h3>
+            <p>Track note name, frequency (Hz), cent deviation, vibrato contour, and Do–Re–Mi solfege on a crisp piano-roll grid—engineered to resist octave jumps.</p>
+            <p style="margin:12px 0 0;"><a href="/pitchpop/vocal-pitch-monitor/">How the pitch monitor works →</a></p>
+          </article>
+          <article class="card">
+            <div class="accent"></div>
+            <h3>22 stages · 98 guided lessons</h3>
+            <p>Progress from pitch coordinates and comfortable-range transposition through intervals, breath stability, pop runs, triads, seventh chords, and two-voice ear training.</p>
+            <p style="margin:12px 0 0;"><a href="/pitchpop/singing-lessons/">Browse all 22 stages &amp; 4 warm-ups →</a></p>
+          </article>
+          <article class="card">
+            <div class="accent"></div>
+            <h3>Zero subscriptions, ever</h3>
+            <p>Core pitch monitoring, recording, replay, audio import, Stage 1 (3 lessons / 9 exercises), and 1 daily warm-up are free. Upgrade once for $9.99 USD if you want the full suite.</p>
+            <p style="margin:12px 0 0;"><a href="/pitchpop/no-subscription/">See Free vs. One-Time Pro →</a></p>
+          </article>
         </div>
       </section>
-      <section class="document">
-        <div class="eyebrow">Private by design</div>
-        <h2>Your recordings stay on your device.</h2>
-        <p>PitchPop performs pitch analysis locally. It does not require an account, include advertising or analytics SDKs, or upload recordings to a developer-operated server.</p>
-        <a href="/pitchpop/privacy/">Read the full Privacy Policy →</a>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="eyebrow">Inside the app</div>
+          <h2>Six tools in one focused workspace.</h2>
+          <p>Every screen is designed around singing cleanly on pitch—from 3-minute warm-ups before rehearsals to note-by-note replay comparisons.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="/pitchpop/assets/img/shot-feedback.webp" alt="Instant interval feedback showing You nailed it with piano roll alignment" width="600" height="1298" loading="lazy">
+            <h3>Instant Exercise Scoring</h3>
+            <p>Hear piano prompts, sing them back in your comfortable key, and see exact interval accuracy after every take.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="/pitchpop/assets/img/shot-warmup.webp" alt="PitchPop Daily Warm-up showing Lip Trill Glide Wake-up, Long-Note Breath Stability, and 5-Note Chromatic Scale" width="600" height="1298" loading="lazy">
+            <h3>4 Daily Vocal Warm-Ups</h3>
+            <p>Lip trill glides, breath stability holds, 5-note chromatic scales, and mask hums—independent of lesson progress.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="/pitchpop/assets/img/shot-compare.webp" alt="PitchPop A/B take comparison overlaying Reference and Take aligned from first note" width="600" height="1298" loading="lazy">
+            <h3>A/B Take Comparison</h3>
+            <p>Layer two recordings aligned from their first note, switch audio tracks instantaneously, and spot sharp or flat spots.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="/pitchpop/assets/img/shot-piano.webp" alt="PitchPop 88-Key Free Play Piano and Auto Loop with live microphone pitch line" width="600" height="1298" loading="lazy">
+            <h3>88-Key Piano &amp; Auto Loop</h3>
+            <p>Tap any upright piano key to hear a reference pitch and match it live, or auto-loop tricky song sections hands-free.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="/pitchpop/assets/img/shot-monitor.webp" alt="PitchPop Vocal Recording with Studio Live Radio effects and Ear Monitor" width="600" height="1298" loading="lazy">
+            <h3>Voice Effects &amp; Ear Monitor</h3>
+            <p>Built-in smart noise reduction with Studio, Live, and Radio vocal modes plus ultra-low-latency wired Real-Time Ear Monitor.</p>
+          </article>
+          <article class="gallery-card">
+            <img src="/pitchpop/assets/img/shot-path.webp" alt="PitchPop MIDI tools and private on-device vocal library" width="600" height="1298" loading="lazy">
+            <h3>MIDI Tools &amp; Video Export</h3>
+            <p>Transcribe solo vocal audio to MIDI locally with Core ML, export standard MIDI files, or share high-clarity Pitch Videos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="eyebrow">Transparent pricing</div>
+          <h2>Included Free vs. PitchPop Pro ($9.99 One-Time)</h2>
+          <p>Start free with full pitch monitoring, recording, and Stage 1 of the Vocal Academy. Unlock everything permanently with a single optional in-app purchase.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Included Free</th>
+                <th>PitchPop Pro ($9.99 One-Time)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Real-Time Vocal Pitch Monitor (Notes, Hz, Cents, Vibrato, Solfege)</td>
+                <td class="hl">Unlimited</td>
+                <td class="hl">Unlimited</td>
+              </tr>
+              <tr>
+                <td>Vocal Recording, Timeline Zoom, Audio Import &amp; Original Exports</td>
+                <td class="hl">Included</td>
+                <td class="hl">Included + Enhanced Exports</td>
+              </tr>
+              <tr>
+                <td>Guided Vocal Academy (22 Stages · 98 Lessons · 295 Exercises)</td>
+                <td>Stage 1 Free (3 lessons / 9 exercises)</td>
+                <td class="hl">All 22 Stages (98 lessons / 295 exercises)</td>
+              </tr>
+              <tr>
+                <td>Daily 3–5 Min Vocal Warm-Ups</td>
+                <td>1 Routine Free</td>
+                <td class="hl">All 4 Daily Routines</td>
+              </tr>
+              <tr>
+                <td>Studio, Live &amp; Radio Voice Effects + Smart Noise Reduction</td>
+                <td>10-second preview per take</td>
+                <td class="hl">Full-length playback &amp; exports</td>
+              </tr>
+              <tr>
+                <td>Wired Real-Time Ear Monitor (Dry &amp; Room Reverb)</td>
+                <td>15-second preview per take</td>
+                <td class="hl">Unlimited live monitoring</td>
+              </tr>
+              <tr>
+                <td>88-Key Free Play Piano, Auto Loop, A/B Take Compare &amp; MIDI Tools</td>
+                <td>—</td>
+                <td class="hl">Full Pro Studio unlocked permanently</td>
+              </tr>
+              <tr>
+                <td>Billing Model</td>
+                <td class="hl">$0 · No account required</td>
+                <td class="hl">One-time purchase · Zero subscriptions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="eyebrow">Frequently Asked Questions</div>
+          <h2>Quick answers for singers and vocal students.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>What is the best iPhone vocal pitch monitor without a subscription?</summary>
+            <p>PitchPop gives you unlimited real-time vocal pitch monitoring, recording, replay scrubbing, and Stage 1 of the Vocal Academy (3 lessons + 1 warm-up) free—with an optional <strong>$9.99 USD one-time purchase</strong> to unlock all 98 lessons, 4 warm-ups, full Voice Effects, unlimited wired Ear Monitor, 88-Key Piano, Auto Loop, A/B Compare, and MIDI tools. No recurring fees.</p>
+          </details>
+          <details class="faq">
+            <summary>How is PitchPop different from a generic guitar or instrument tuner?</summary>
+            <p>Instrument tuners flicker when voices glide, add vibrato, or pass through chest-to-head transitions. PitchPop uses an on-device Core ML vocal pitch-tracking model mapped onto a continuous piano-roll canvas with Hz, cents, waveform, and movable/fixed note &amp; solfege rails so you can see vocal pitch phrasing accurately.</p>
+          </details>
+          <details class="faq">
+            <summary>Are recordings uploaded to the cloud or used to train AI?</summary>
+            <p>No. Audio recording, pitch tracking, vocal effects, and vocal-to-MIDI transcription happen entirely on your iPhone. Optional iCloud Sync stores takes only in your private Apple iCloud container. Coarse anonymous usage telemetry (via TelemetryDeck) contains zero audio, names, or personal identifiers—see our <a href="/pitchpop/privacy/">Privacy Policy</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>What kind of audio works best if I import a recording?</summary>
+            <p>Clean solo vocal tracks without backing instruments give the clearest pitch curve. Current versions do not perform cloud vocal-from-track separation.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <div class="eyebrow">Ready to hear and see every note?</div>
+          <h2 style="margin:8px 0 8px;">Start Stage 1 free on iPhone today.</h2>
+          <p style="margin:0;">Free Core ML pitch monitor &amp; 3 guided lessons—upgrade only if you want all 22 stages and Studio Pro.</p>
+        </div>
+        <div class="actions" style="margin:0;">
+          <a class="button primary" href="https://apps.apple.com/app/id6801956244" target="_blank" rel="noopener">Get PitchPop on App Store</a>
+          <a class="button" href="/pitchpop/support/">Support &amp; FAQ</a>
+        </div>
       </section>
     </main>
-    <footer><span>© 2026 Zhe Liu. All rights reserved.</span><span>PitchPop for iPhone</span></footer>
+
+    <footer>
+      <span>© 2026 Zhe Liu. All rights reserved. · PitchPop for iPhone</span>
+      <div class="footer-links">
+        <a href="/pitchpop/">Home</a>
+        <a href="/pitchpop/vocal-pitch-monitor/">Pitch Monitor</a>
+        <a href="/pitchpop/singing-lessons/">98 Lessons</a>
+        <a href="/pitchpop/no-subscription/">No Subscription</a>
+        <a href="/pitchpop/support/">Support</a>
+        <a href="/pitchpop/privacy/">Privacy</a>
+        <a href="/pitchpop/llms.txt">llms.txt</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>

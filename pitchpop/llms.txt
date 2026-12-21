@@ -1,0 +1,24 @@
+# PitchPop — Real-Time Vocal Pitch Monitor & Vocal Academy for iPhone
+
+> PitchPop is an iOS singing practice and ear-training app combining an on-device Core ML real-time pitch monitor, wired Ear Monitor, vocal effects recorder, 88-key Free Play Piano, MIDI tools, and a 22-stage Vocal Academy (98 guided lessons, 295 exercises) with zero subscriptions.
+
+## Quick Facts
+- **App Name**: PitchPop
+- **Platform**: iOS (iPhone)
+- **App Store URL**: https://apps.apple.com/app/id6801956244
+- **Official Website**: https://ahriy.github.io/pitchpop/
+- **Developer**: Zhe Liu (mytacat@gmail.com)
+- **Pricing Model**: Free download + single optional one-time in-app purchase (`PitchPop Pro`, $9.99 USD in the US, non-consumable, zero subscriptions)
+- **Privacy**: Audio analysis and recordings stay on-device; no account required; zero ads; optional user-controlled Apple iCloud Sync; coarse anonymous analytics via TelemetryDeck (no audio, names, or email addresses)
+
+## Key Pages
+- [PitchPop Home](https://ahriy.github.io/pitchpop/): Full product overview, screenshots, free vs. Pro feature matrix, and FAQ
+- [Real-Time Vocal Pitch Monitor](https://ahriy.github.io/pitchpop/vocal-pitch-monitor/): How Core ML pitch tracking displays note names, frequency (Hz), cent deviation, vibrato contour, Do–Re–Mi solfege, wired Ear Monitor, A/B take comparison, and vocal-to-MIDI transcription
+- [22-Stage Vocal Academy (98 Lessons)](https://ahriy.github.io/pitchpop/singing-lessons/): Curriculum breakdown across 4 Units (Unit 01 Practical Music Theory & Pitch, Unit 02 Breath Stability & Glide Control, Unit 03 Intervals, Melody & Rhythm Runs, Unit 04 Tonality & Harmony Mastery) plus 4 daily vocal warm-ups
+- [No-Subscription Pricing](https://ahriy.github.io/pitchpop/no-subscription/): Free vs. $9.99 one-time lifetime unlock comparison vs. typical subscription vocal apps
+- [Support](https://ahriy.github.io/pitchpop/support/): Help, bug reports, audio import recommendations, and restore-purchase steps
+- [Privacy Policy](https://ahriy.github.io/pitchpop/privacy/): On-device processing, optional iCloud Sync, and TelemetryDeck details
+
+## Included Free vs. PitchPop Pro ($9.99 One-Time)
+- **Included Free**: Unlimited real-time Core ML pitch monitor (notes, Hz, cents, vibrato, solfege), recording & replay scrubbing, clean solo audio import, Original Audio & Original Pitch Video exports, Stage 1 of the Vocal Academy (all 3 guided lessons / 9 exercises with comfortable-range transposition), 1 daily 3-minute warm-up (Lip Trill Glide Wake-up), plus 10s Voice Effects preview and 15s wired Ear Monitor preview per take.
+- **PitchPop Pro ($9.99 USD One-Time)**: Unlocks Stages 2–22 (95 guided lessons / 286 exercises), all 4 daily warm-ups, full-length Studio/Live/Radio vocal effects & enhanced exports, unlimited wired Real-Time Ear Monitor (Dry & Room reverb), 88-Key Free Play Piano, Auto Loop phrase drilling, A/B Take Comparison, and Core ML vocal-to-MIDI transcription/export.
