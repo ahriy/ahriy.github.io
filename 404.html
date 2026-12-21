@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PitchPop — Redirecting…</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    (function () {
+      var raw = window.location.pathname || "/";
+      var decoded = raw;
+      try { decoded = decodeURIComponent(raw); } catch (e) {}
+      var cleaned = decoded.replace(/[`)\]}>"'<.,;:!?，。、；：！？）】》」』\s]+.*$/, "");
+      var lower = cleaned.toLowerCase();
+      var target = null;
+      var match = lower.match(/^\/pitchpop(?:\/(.*))?$/);
+      if (match) {
+        var sub = (match[1] || "").replace(/^\/+/, "");
+        if (!sub || sub === "index.html") {
+          target = "/pitchpop/";
+        } else if (/^(vocal-pitch-monitor|singing-lessons|no-subscription|support|privacy)\/?$/.test(sub)) {
+          target = "/pitchpop/" + sub.replace(/\/$/, "") + "/";
+        } else if (sub === "llms.txt") {
+          target = "/pitchpop/llms.txt";
+        } else {
+          target = "/pitchpop/";
+        }
+      } else if (/^\/(vocal-pitch-monitor|singing-lessons|no-subscription)\/?$/.test(lower)) {
+        target = "/pitchpop/" + lower.replace(/^\/|\/$/g, "") + "/";
+      } else if (/^\/beatpop(?:\/(.*))?$/.test(lower)) {
+        target = "/beatpop/";
+      }
+      if (target && target !== raw) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0a1413;
+      color: #eaf2f0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      padding: 24px;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: #10201f;
+      border: 1px solid rgba(114, 217, 179, 0.22);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { font-size: 14px; color: #9db8b2; margin: 0 0 20px; line-height: 1.5; }
+    a.btn {
+      display: inline-block;
+      background: #72d9b3;
+      color: #081211;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+    .links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .links a { color: #72d9b3; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Page Not Found</h1>
+    <p>Looking for PitchPop? Open the official landing page or choose a section below.</p>
+    <a class="btn" href="/pitchpop/">Open PitchPop</a>
+    <div class="links">
+      <a href="/pitchpop/vocal-pitch-monitor/">Pitch Monitor</a>
+      <a href="/pitchpop/singing-lessons/">98 Singing Lessons</a>
+      <a href="/pitchpop/no-subscription/">Pricing</a>
+      <a href="/pitchpop/support/">Support</a>
+      <a href="/pitchpop/privacy/">Privacy</a>
+    </div>
+  </main>
+</body>
+</html>
