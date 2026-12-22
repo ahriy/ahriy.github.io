@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Online Vocal Range Test &amp; Singing Pitch Detector | PitchPop</title>
+  <meta name="description" content="Test your vocal range online for free using your microphone. See your live singing note, frequency (Hz), ±cents pitch accuracy, lowest &amp; highest note, and voice type in seconds—plus match notes on a reference keyboard.">
+  <meta name="apple-itunes-app" content="app-id=6801956244">
+  <link rel="canonical" href="https://ahriy.github.io/pitchpop/vocal-range-test/">
+  <link rel="icon" type="image/png" href="/pitchpop/assets/img/icon-256.png">
+  <link rel="apple-touch-icon" href="/pitchpop/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PitchPop">
+  <meta property="og:title" content="Free Online Vocal Range Test &amp; Pitch Detector — PitchPop">
+  <meta property="og:description" content="Measure your lowest note, highest note, octave span, and live pitch accuracy in ±cents right in your browser—100% private and local.">
+  <meta property="og:url" content="https://ahriy.github.io/pitchpop/vocal-range-test/">
+  <meta property="og:image" content="https://ahriy.github.io/pitchpop/assets/img/og-pitchpop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Vocal Range Test &amp; Singing Pitch Detector | PitchPop">
+  <meta name="twitter:description" content="Find your lowest note, highest note, and voice type directly in your browser. Zero uploads, zero sign-up.">
+  <meta name="twitter:image" content="https://ahriy.github.io/pitchpop/assets/img/og-pitchpop.jpg">
+  <link rel="stylesheet" href="/pitchpop/assets/style.css">
+  <style>
+    .tool-shell {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      margin-top: 20px;
+      align-items: stretch;
+    }
+    .meter-card {
+      border: 1px solid rgba(100, 226, 195, .32);
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(16, 42, 49, .92), rgba(9, 27, 36, .96));
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .live-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .note-readout {
+      font-size: clamp(3.2rem, 6vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+    }
+    .hz-meta {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .hz-big {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cents-sub {
+      font-size: .95rem;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+    .cents-track-wrap {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(4, 17, 25, .65);
+    }
+    .cents-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--secondary);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cents-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(41, 66, 77, .75);
+      overflow: hidden;
+    }
+    .cents-center-zone {
+      position: absolute;
+      left: 35%;
+      width: 30%;
+      top: 0;
+      bottom: 0;
+      background: rgba(100, 226, 195, .24);
+      border-left: 1px solid rgba(100, 226, 195, .5);
+      border-right: 1px solid rgba(100, 226, 195, .5);
+    }
+    .cents-needle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid #041119;
+      transform: translate(-50%, -50%);
+      transition: left .06s linear, background-color .12s ease;
+    }
+    .cents-needle.in-tune { background: var(--mint); box-shadow: 0 0 12px rgba(100, 226, 195, .7); }
+    .range-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(4, 17, 25, .6);
+      padding: 12px 14px;
+    }
+    .stat-box span { display: block; font-size: .78rem; color: var(--secondary); text-transform: uppercase; letter-spacing: .06em; }
+    .stat-box strong { display: block; font-size: 1.35rem; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .piano-card {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(9, 27, 36, .88);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .mini-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .key-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-raised);
+      color: var(--text);
+      padding: 10px 6px;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .12s ease, transform .08s ease, background-color .12s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .key-btn:hover { border-color: var(--mint); }
+    .key-btn:active, .key-btn.active { background: var(--mint); color: #031018; border-color: var(--mint); transform: scale(.97); }
+    .status-line {
+      font-size: .9rem;
+      color: var(--cream);
+      min-height: 1.4em;
+    }
+    .button.secondary-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .95rem;
+    }
+    @media (max-width: 900px) {
+      .tool-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .range-grid { grid-template-columns: 1fr; }
+      .mini-keys { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PitchPop Online Vocal Range Test & Pitch Detector",
+        "url": "https://ahriy.github.io/pitchpop/vocal-range-test/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based microphone pitch detector and vocal range finder showing real-time musical note, Hz frequency, cent deviation, lowest note, highest note, and voice classification without uploading audio."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I accurately test my vocal range online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap Start Microphone Test, allow microphone access in your browser, then comfortably sing or hum down to your lowest steady note and glide or step up to your highest comfortable note without straining. Hold each extreme note for about a second so the pitch tracker locks cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my microphone audio uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both this browser tool and the PitchPop iPhone app analyze pitch 100% locally on your device. No audio leaves your browser or iPhone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between this browser test and PitchPop for iPhone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browser Web Audio runs basic monophonic pitch detection for quick range checks. PitchPop for iPhone adds an on-device Core ML pitch engine that suppresses octave jumps, a continuous piano-roll graph, wired real-time Ear Monitor, 98 guided singing lessons automatically transposed to your comfortable range, and 4 daily warm-ups."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="/pitchpop/">
+        <img class="brand-mark" src="/pitchpop/assets/img/icon-256.png" alt="PitchPop app icon" width="32" height="32">
+        <span>PitchPop</span>
+      </a>
+      <div class="nav-links">
+        <a href="/pitchpop/">Home</a>
+        <a class="active" href="/pitchpop/vocal-range-test/">Range Test</a>
+        <a href="/pitchpop/vocal-pitch-monitor/">Pitch Monitor</a>
+        <a href="/pitchpop/singing-lessons/">98 Lessons</a>
+        <a href="/pitchpop/no-subscription/">Pricing</a>
+        <a href="/pitchpop/support/">Support</a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="breadcrumb">
+        <a href="/pitchpop/">PitchPop</a> / <span>Free Online Vocal Range Test</span>
+      </div>
+
+      <section class="hero" style="padding-top:12px; padding-bottom:28px;">
+        <div class="eyebrow">100% Private Browser Tool · Zero Sign-Up · Works Local</div>
+        <h1>Free Online Vocal Range Test &amp; Pitch Detector</h1>
+        <p class="lead">
+          Find your lowest note, highest note, octave span, and live pitch accuracy (±cents) right in your browser. Nothing is recorded or uploaded.
+        </p>
+      </section>
+
+      <section aria-label="Interactive Vocal Range Analyzer">
+        <div class="tool-shell">
+          <div class="meter-card">
+            <div class="live-top">
+              <div>
+                <div class="eyebrow" id="mic-badge">Ready to listen</div>
+                <div class="note-readout" id="note-out">--</div>
+                <div class="cents-sub" id="voice-hint">Sing a steady vowel like "ah" or "oo"</div>
+              </div>
+              <div class="hz-meta">
+                <div class="hz-big" id="hz-out">0.0 Hz</div>
+                <div class="cents-sub" id="cents-out">0 cents</div>
+              </div>
+            </div>
+
+            <div class="cents-track-wrap">
+              <div class="cents-labels">
+                <span>-50c (Flat)</span>
+                <span>In Tune (±15c)</span>
+                <span>+50c (Sharp)</span>
+              </div>
+              <div class="cents-track">
+                <div class="cents-center-zone"></div>
+                <div class="cents-needle" id="cents-needle"></div>
+              </div>
+            </div>
+
+            <div class="range-grid">
+              <div class="stat-box">
+                <span>Lowest Note</span>
+                <strong id="low-note">--</strong>
+              </div>
+              <div class="stat-box">
+                <span>Highest Note</span>
+                <strong id="high-note">--</strong>
+              </div>
+              <div class="stat-box">
+                <span>Span / Type</span>
+                <strong id="range-span">--</strong>
+              </div>
+            </div>
+
+            <div>
+              <div class="status-line" id="status-line">Tap Start Microphone Test, sing low then high cleanly for ~1s per note.</div>
+              <div class="actions" style="margin-top:12px;">
+                <button type="button" class="button primary secondary-btn" id="mic-toggle">Start Microphone Test</button>
+                <button type="button" class="button secondary-btn" id="reset-range">Reset Range</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="piano-card">
+            <div>
+              <div class="eyebrow">Reference Tone Strip</div>
+              <h2 style="font-size:1.45rem; margin:8px 0 8px;">Tap any note to hear &amp; match</h2>
+              <p style="font-size:.94rem;">No quiet room right now? Tap a reference key below to hear the pitch, then match it or see the frequency.</p>
+            </div>
+
+            <div class="mini-keys" id="piano-keys" role="group" aria-label="Reference piano notes C3 to G4">
+              <button type="button" class="key-btn" data-midi="48">C3</button>
+              <button type="button" class="key-btn" data-midi="50">D3</button>
+              <button type="button" class="key-btn" data-midi="52">E3</button>
+              <button type="button" class="key-btn" data-midi="53">F3</button>
+              <button type="button" class="key-btn" data-midi="55">G3</button>
+              <button type="button" class="key-btn" data-midi="57">A3</button>
+              <button type="button" class="key-btn" data-midi="59">B3</button>
+              <button type="button" class="key-btn" data-midi="60">C4</button>
+              <button type="button" class="key-btn" data-midi="62">D4</button>
+              <button type="button" class="key-btn" data-midi="64">E4</button>
+              <button type="button" class="key-btn" data-midi="65">F4</button>
+              <button type="button" class="key-btn" data-midi="67">G4</button>
+            </div>
+
+            <div style="border-top:1px solid var(--border); padding-top:14px;">
+              <p style="font-size:.9rem; margin-bottom:10px;">
+                Want <strong>Core ML anti-octave-jump detection</strong>, a continuous piano-roll curve, wired Ear Monitor, and <strong>98 lessons automatically transposed to your range</strong>?
+              </p>
+              <a class="button primary" style="width:100%;" href="https://apps.apple.com/app/id6801956244" target="_blank" rel="noopener">Get PitchPop for iPhone (Free Stage 1)</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="eyebrow">Voice Type Reference</div>
+          <h2>Common vocal ranges by voice classification</h2>
+          <p>Most healthy beginner ranges span roughly 1.5 to 2.2 octaves before register training expands your comfortable top and bottom.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Voice Type</th>
+                <th>Typical Comfortable Range</th>
+                <th>Frequency Span (Approx.)</th>
+                <th>Practice Focus in PitchPop</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hl">Bass</td>
+                <td>E2 – E4</td>
+                <td>82 Hz – 330 Hz</td>
+                <td>Steady chest resonance &amp; upper transition control</td>
+              </tr>
+              <tr>
+                <td class="hl">Baritone</td>
+                <td>A2 – A4</td>
+                <td>110 Hz – 440 Hz</td>
+                <td>Breath stability holds &amp; third/fifth interval accuracy</td>
+              </tr>
+              <tr>
+                <td class="hl">Tenor</td>
+                <td>C3 – C5</td>
+                <td>131 Hz – 523 Hz</td>
+                <td>Smooth passaggio glides &amp; mix control</td>
+              </tr>
+              <tr>
+                <td class="hl">Alto / Contralto</td>
+                <td>F3 – F5</td>
+                <td>175 Hz – 698 Hz</td>
+                <td>Register blend &amp; harmonic ear training</td>
+              </tr>
+              <tr>
+                <td class="hl">Mezzo-Soprano</td>
+                <td>A3 – A5</td>
+                <td>220 Hz – 880 Hz</td>
+                <td>Agility runs, vibrato steadiness &amp; transposition</td>
+              </tr>
+              <tr>
+                <td class="hl">Soprano</td>
+                <td>C4 – C6</td>
+                <td>262 Hz – 1,047 Hz</td>
+                <td>Upper-register pitch center &amp; sustained head voice</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid">
+          <article class="card">
+            <div class="accent"></div>
+            <h3>How to get an honest range score</h3>
+            <p>Do not count strained squeaks or vocal fry. Only count notes you can hold cleanly for one full second at comfortable singing volume.</p>
+          </article>
+          <article class="card">
+            <div class="accent"></div>
+            <h3>Why browser tuners sometimes jump octaves</h3>
+            <p>Standard browser autocorrelation reacts to harmonics on breathy notes or laptop speakers. On iPhone, PitchPop's Core ML vocal engine filters octave errors locally.</p>
+          </article>
+          <article class="card">
+            <div class="accent"></div>
+            <h3>Next step after finding your range</h3>
+            <p>See our step-by-step <a href="/pitchpop/how-to-sing-in-tune/">±Cents Singing Accuracy Guide</a> or <a href="/pitchpop/singing-lessons/">browse all 22 stages &amp; 98 lessons</a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <div class="eyebrow">iPhone Vocal Studio · No Subscriptions</div>
+          <h2 style="margin:8px 0 8px;">Practice inside the vocal range you just found.</h2>
+          <p style="margin:0;">Every PitchPop guided exercise transposes to fit your voice. Core monitor + Stage 1 free; $9.99 optional Pro once.</p>
+        </div>
+        <div class="actions" style="margin:0;">
+          <a class="button primary" href="https://apps.apple.com/app/id6801956244" target="_blank" rel="noopener">Download Free on App Store</a>
+          <a class="button" href="/pitchpop/how-to-sing-in-tune/">Read ±Cents Guide →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Zhe Liu. All rights reserved. · PitchPop for iPhone</span>
+      <div class="footer-links">
+        <a href="/pitchpop/">Home</a>
+        <a href="/pitchpop/vocal-range-test/">Vocal Range Test</a>
+        <a href="/pitchpop/vocal-pitch-monitor/">Pitch Monitor</a>
+        <a href="/pitchpop/singing-lessons/">98 Lessons</a>
+        <a href="/pitchpop/pitchpop-vs-vocal-pitch-monitor/">Compare Monitors</a>
+        <a href="/pitchpop/how-to-sing-in-tune/">Singing Guide</a>
+        <a href="/pitchpop/no-subscription/">Pricing</a>
+        <a href="/pitchpop/support/">Support</a>
+        <a href="/pitchpop/privacy/">Privacy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const micBtn = document.getElementById("mic-toggle");
+    const resetBtn = document.getElementById("reset-range");
+    const noteOut = document.getElementById("note-out");
+    const hzOut = document.getElementById("hz-out");
+    const centsOut = document.getElementById("cents-out");
+    const needleEl = document.getElementById("cents-needle");
+    const lowEl = document.getElementById("low-note");
+    const highEl = document.getElementById("high-note");
+    const spanEl = document.getElementById("range-span");
+    const badgeEl = document.getElementById("mic-badge");
+    const statusEl = document.getElementById("status-line");
+    const hintEl = document.getElementById("voice-hint");
+
+    let audioCtx = null;
+    let stream = null;
+    let analyser = null;
+    let buf = null;
+    let rafId = null;
+    let running = false;
+
+    const recentMidi = [];
+    let lowMidi = null;
+    let highMidi = null;
+    let candidateLow = { midi: null, count: 0 };
+    let candidateHigh = { midi: null, count: 0 };
+
+    function midiToName(midi) {
+      const n = ((midi % 12) + 12) % 12;
+      const oct = Math.floor(midi / 12) - 1;
+      return NOTE_NAMES[n] + oct;
+    }
+
+    function classifyRange(lo, hi) {
+      if (lo === null || hi === null) return "--";
+      const semis = hi - lo;
+      const octs = (semis / 12).toFixed(1);
+      const mid = (lo + hi) / 2;
+      let vtype = "Mixed Range";
+      if (mid < 53) vtype = "Bass / Baritone";
+      else if (mid < 58) vtype = "Baritone / Tenor";
+      else if (mid < 63) vtype = "Tenor / Alto";
+      else if (mid < 68) vtype = "Alto / Mezzo";
+      else vtype = "Mezzo / Soprano";
+      return `${octs} oct (${vtype})`;
+    }
+
+    function detectPitch(floatBuf, sampleRate) {
+      const size = floatBuf.length;
+      let rms = 0;
+      for (let i = 0; i < size; i++) rms += floatBuf[i] * floatBuf[i];
+      rms = Math.sqrt(rms / size);
+      if (rms < 0.015) return -1;
+
+      const minLag = Math.floor(sampleRate / 1050);
+      const maxLag = Math.min(Math.floor(size / 2), Math.floor(sampleRate / 70));
+      const nsdf = new Float32Array(maxLag + 2);
+      let globalMax = 0;
+
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        let acf = 0;
+        let m = 0;
+        for (let i = 0; i < size - lag; i++) {
+          const a = floatBuf[i];
+          const b = floatBuf[i + lag];
+          acf += a * b;
+          m += a * a + b * b;
+        }
+        const val = m > 0 ? (2 * acf) / m : 0;
+        nsdf[lag] = val;
+        if (val > globalMax) globalMax = val;
+      }
+      if (globalMax < 0.72) return -1;
+
+      const thresh = Math.max(0.70, 0.88 * globalMax);
+      let bestLag = -1;
+      for (let lag = minLag + 1; lag < maxLag; lag++) {
+        if (nsdf[lag] >= thresh && nsdf[lag] >= nsdf[lag - 1] && nsdf[lag] >= nsdf[lag + 1]) {
+          bestLag = lag;
+          break;
+        }
+      }
+      if (bestLag <= minLag || bestLag >= maxLag) return -1;
+
+      const y0 = nsdf[bestLag - 1];
+      const y1 = nsdf[bestLag];
+      const y2 = nsdf[bestLag + 1];
+      const shift = (y0 - y2) / (2 * (y0 - 2 * y1 + y2) || 1);
+      const refinedLag = bestLag + (Math.abs(shift) < 1 ? shift : 0);
+      return sampleRate / refinedLag;
+    }
+
+    function updateRangeDisplay() {
+      lowEl.textContent = lowMidi !== null ? midiToName(lowMidi) : "--";
+      highEl.textContent = highMidi !== null ? midiToName(highMidi) : "--";
+      spanEl.textContent = classifyRange(lowMidi, highMidi);
+    }
+
+    function tick() {
+      if (!running || !analyser) return;
+      analyser.getFloatTimeDomainData(buf);
+      const hz = detectPitch(buf, audioCtx.sampleRate);
+
+      if (hz > 0) {
+        const midiFloat = 69 + 12 * Math.log2(hz / 440);
+        const midiRound = Math.round(midiFloat);
+        const cents = Math.round((midiFloat - midiRound) * 100);
+        recentMidi.push(midiRound);
+        if (recentMidi.length > 5) recentMidi.shift();
+
+        // Confirm steady note across >= 4 recent frames before updating range extremes
+        const stable = recentMidi.length >= 4 && recentMidi.every(m => Math.abs(m - midiRound) <= 1);
+        noteOut.textContent = midiToName(midiRound);
+        hzOut.textContent = `${hz.toFixed(1)} Hz`;
+        centsOut.textContent = `${cents >= 0 ? "+" : ""}${cents} cents`;
+
+        const clamped = Math.max(-50, Math.min(50, cents));
+        needleEl.style.left = `${50 + clamped}%`;
+        needleEl.classList.toggle("in-tune", Math.abs(cents) <= 15);
+        hintEl.textContent = Math.abs(cents) <= 15 ? "On pitch center (±15c)" : (cents < 0 ? "Slightly flat — support breath" : "Slightly sharp — relax jaw");
+
+        if (stable && midiRound >= 36 && midiRound <= 88) {
+          if (lowMidi === null || midiRound < lowMidi) {
+            candidateLow.count = candidateLow.midi === midiRound ? candidateLow.count + 1 : 1;
+            candidateLow.midi = midiRound;
+            if (candidateLow.count >= 4) lowMidi = midiRound;
+          }
+          if (highMidi === null || midiRound > highMidi) {
+            candidateHigh.count = candidateHigh.midi === midiRound ? candidateHigh.count + 1 : 1;
+            candidateHigh.midi = midiRound;
+            if (candidateHigh.count >= 4) highMidi = midiRound;
+          }
+          updateRangeDisplay();
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    async function startMic() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = "Your browser does not support live microphone access here. Try Chrome, Safari, or tap notes on the piano strip.";
+        return;
+      }
+      try {
+        statusEl.textContent = "Requesting microphone permission (100% local)...";
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        const src = audioCtx.createMediaStreamSource(stream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        buf = new Float32Array(analyser.fftSize);
+        src.connect(analyser);
+        running = true;
+        micBtn.textContent = "Stop Microphone Test";
+        badgeEl.textContent = "Listening locally";
+        statusEl.textContent = "Listening — sing or hum smoothly down to your lowest note, then up to your highest comfortable note.";
+        tick();
+      } catch (err) {
+        statusEl.textContent = "Microphone access was blocked or unavailable. You can allow mic access in browser settings or use the Reference Tone Strip.";
+        badgeEl.textContent = "Mic unavailable";
+      }
+    }
+
+    function stopMic() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      micBtn.textContent = "Start Microphone Test";
+      badgeEl.textContent = "Paused";
+      statusEl.textContent = "Test paused. Your captured vocal range stays shown above.";
+    }
+
+    micBtn.addEventListener("click", () => {
+      if (running) stopMic();
+      else startMic();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      lowMidi = null;
+      highMidi = null;
+      recentMidi.length = 0;
+      candidateLow = { midi: null, count: 0 };
+      candidateHigh = { midi: null, count: 0 };
+      noteOut.textContent = "--";
+      hzOut.textContent = "0.0 Hz";
+      centsOut.textContent = "0 cents";
+      needleEl.style.left = "50%";
+      needleEl.classList.remove("in-tune");
+      hintEl.textContent = 'Sing a steady vowel like "ah" or "oo"';
+      updateRangeDisplay();
+    });
+
+    document.getElementById("piano-keys").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-midi]");
+      if (!btn) return;
+      const midi = Number(btn.dataset.midi);
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      const now = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.88);
+      btn.classList.add("active");
+      setTimeout(() => btn.classList.remove("active"), 350);
+      noteOut.textContent = midiToName(midi);
+      hzOut.textContent = `${freq.toFixed(1)} Hz`;
+      centsOut.textContent = "Reference pitch";
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -13,8 +13,11 @@
 
 ## Key Pages
 - [PitchPop Home](https://ahriy.github.io/pitchpop/): Full product overview, screenshots, free vs. Pro feature matrix, and FAQ
+- [Free Online Vocal Range Test](https://ahriy.github.io/pitchpop/vocal-range-test/): Free browser Web Audio vocal range test and real-time pitch detector (Hz, ±cents, lowest/highest note, voice type)
 - [Real-Time Vocal Pitch Monitor](https://ahriy.github.io/pitchpop/vocal-pitch-monitor/): How Core ML pitch tracking displays note names, frequency (Hz), cent deviation, vibrato contour, Do–Re–Mi solfege, wired Ear Monitor, A/B take comparison, and vocal-to-MIDI transcription
 - [22-Stage Vocal Academy (98 Lessons)](https://ahriy.github.io/pitchpop/singing-lessons/): Curriculum breakdown across 4 Units (Unit 01 Practical Music Theory & Pitch, Unit 02 Breath Stability & Glide Control, Unit 03 Intervals, Melody & Rhythm Runs, Unit 04 Tonality & Harmony Mastery) plus 4 daily vocal warm-ups
+- [PitchPop vs. Basic Vocal Pitch Monitors](https://ahriy.github.io/pitchpop/pitchpop-vs-vocal-pitch-monitor/): Comparison against generic tuners, basic pitch monitors, and subscription singing apps
+- [How to Sing in Tune (±Cents Guide)](https://ahriy.github.io/pitchpop/how-to-sing-in-tune/): Guide to reading cent deviation (±10c to ±50c), fixing flat endings, and practicing comfortably
 - [No-Subscription Pricing](https://ahriy.github.io/pitchpop/no-subscription/): Free vs. $9.99 one-time lifetime unlock comparison vs. typical subscription vocal apps
 - [Support](https://ahriy.github.io/pitchpop/support/): Help, bug reports, audio import recommendations, and restore-purchase steps
 - [Privacy Policy](https://ahriy.github.io/pitchpop/privacy/): On-device processing, optional iCloud Sync, and TelemetryDeck details
