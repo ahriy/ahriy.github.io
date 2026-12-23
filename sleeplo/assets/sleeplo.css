@@ -17,6 +17,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   background:
     radial-gradient(ellipse 900px 520px at 50% -120px, rgba(228, 186, 130, 0.12), transparent 68%),

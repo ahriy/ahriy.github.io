@@ -1,0 +1,755 @@
+/* 3-Phone Live Interactive Sleeplo Showcase */
+.phones-section {
+  position: relative;
+  width: min(1096px, calc(100vw - 32px));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 40px 0 24px;
+  padding: 0;
+}
+.phones-intro {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.phones-intro h2 {
+  margin: 0 0 8px;
+}
+.phones-intro p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.phones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(300px, 342px));
+  justify-content: center;
+  gap: 24px;
+  align-items: start;
+}
+
+.phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.phone-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.phone-col-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(228, 186, 130, 0.16);
+  border: 1px solid rgba(228, 186, 130, 0.4);
+  font-size: 11px;
+}
+
+/* Titanium iPhone Frame */
+.sim-bezel {
+  position: relative;
+  width: 100%;
+  max-width: 342px;
+  padding: 9px;
+  border-radius: 48px;
+  background: linear-gradient(145deg, #47413B 0%, #24201E 30%, #161414 68%, #342E2A 100%);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.82),
+    0 0 42px rgba(228, 186, 130, 0.08),
+    inset 0 1px 1.5px rgba(255, 240, 220, 0.28);
+}
+
+.sim-screen {
+  position: relative;
+  height: 676px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #0B0A0B;
+  display: flex;
+  flex-direction: column;
+  color: #F4EFE7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+
+/* Status Bar + Dynamic Island */
+.sim-status {
+  position: relative;
+  height: 36px;
+  padding: 10px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #F4EFE7;
+  flex-shrink: 0;
+}
+.sim-island {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 22px;
+  border-radius: 14px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.28s ease;
+}
+.sim-island.live {
+  width: 122px;
+  border: 1px solid rgba(228, 186, 130, 0.35);
+}
+.sim-island-dot {
+  display: none;
+  font-size: 9px;
+  font-weight: 600;
+  color: #E4BA82;
+  letter-spacing: 0.04em;
+}
+.sim-island.live .sim-island-dot { display: inline; }
+
+/* App Header inside Phone */
+.sim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 8px;
+  flex-shrink: 0;
+}
+.sim-brand {
+  font-family: "New York", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: #F4EFE7;
+  letter-spacing: -0.01em;
+}
+.sim-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sim-478 {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #E4BA82;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #1C1A18;
+  border: 1px solid rgba(228, 186, 130, 0.32);
+  text-decoration: none;
+}
+.sim-478:hover { text-decoration: none; background: rgba(228, 186, 130, 0.16); }
+
+/* Segmented Sub-Tab Rail */
+.sim-subtabs {
+  margin: 0 16px 10px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #161517;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  flex-shrink: 0;
+}
+.sim-subtab {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #9A958E;
+  padding: 6px 4px;
+  border-radius: 999px;
+}
+.sim-subtab.active {
+  background: #282523;
+  color: #F4EFE7;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(228, 186, 130, 0.42);
+}
+
+/* Main Body inside Phone */
+.sim-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sim-body::-webkit-scrollbar { display: none; }
+
+/* Bottom Tab Bar inside Phone */
+.sim-tabbar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0E0D0F;
+  padding: 7px 10px 14px;
+}
+.sim-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  color: rgba(160, 154, 146, 0.72);
+}
+.sim-tab.active {
+  color: #E4BA82;
+  font-weight: 600;
+}
+.sim-tab svg { width: 16px; height: 16px; }
+
+/* Primary CTA inside Phone */
+.sim-cta-wrap {
+  padding: 8px 16px 10px;
+  flex-shrink: 0;
+}
+.sim-cta {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #191108;
+  background: linear-gradient(180deg, #DC9E58, #B87938);
+  box-shadow: 0 8px 20px rgba(196, 134, 62, 0.28);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+.sim-cta:hover { opacity: 0.94; transform: translateY(-1px); }
+
+/* --- PHONE 1: DRIFT CAROUSEL & PAPER NOTE --- */
+.drift-card-wrap {
+  position: relative;
+  margin: 2px auto 6px;
+  width: 212px;
+  height: 256px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(240, 224, 200, 0.24);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.68);
+  flex-shrink: 0;
+}
+.drift-card-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.drift-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 46%, rgba(18,16,15,0.88) 100%);
+  pointer-events: none;
+}
+.drift-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 9.5px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(18, 15, 13, 0.78);
+  border: 1px solid rgba(228, 186, 130, 0.44);
+  color: #E4BA82;
+}
+.drift-card-footer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+}
+.drift-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.drift-name {
+  font-family: "New York", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #F7F1E7;
+  line-height: 1.1;
+}
+.drift-sample-btn {
+  border: 1px solid rgba(244, 232, 212, 0.26);
+  background: rgba(20, 18, 17, 0.65);
+  color: #F4EFE7;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.drift-sample-btn.playing {
+  background: #E4BA82;
+  color: #140D06;
+  border-color: #E4BA82;
+}
+.drift-tag {
+  font-size: 10.5px;
+  color: rgba(244, 239, 231, 0.74);
+  margin-top: 2px;
+}
+.drift-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.drift-nav-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #D9CBB8;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.drift-dots { display: flex; gap: 6px; align-items: center; }
+.drift-dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: rgba(255,255,255,0.22);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.drift-dot.active { width: 18px; background: #E4BA82; }
+
+.paper-note {
+  position: relative;
+  border-radius: 13px;
+  padding: 11px 12px;
+  background: linear-gradient(160deg, rgba(50, 44, 38, 0.86), rgba(32, 28, 25, 0.94)), url("./demo/img/paper_charcoal.jpg") center/cover;
+  border: 1px solid rgba(235, 215, 188, 0.18);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  color: #DFC39B;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(223, 195, 155, 0.25);
+}
+.paper-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 11.5px;
+  color: rgba(235, 222, 206, 0.78);
+  margin-bottom: 6px;
+}
+.paper-line:last-child { margin-bottom: 0; }
+.paper-chip {
+  font-family: -apple-system, sans-serif;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #F4EFE7;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(235, 215, 188, 0.28);
+  border-radius: 7px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.paper-chip:hover { border-color: #E4BA82; color: #E4BA82; }
+
+/* --- PHONE 2: STORIES SHELF --- */
+.stories-eyebrow {
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  color: #E4BA82;
+  margin-bottom: 3px;
+}
+.stories-sub {
+  font-size: 10.5px;
+  color: #9A958E;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.story-card {
+  display: flex;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #17171B, #101014);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 7px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.story-card.selected {
+  border-color: rgba(228, 186, 130, 0.45);
+  background: linear-gradient(155deg, #221D19, #141315);
+}
+.story-thumb {
+  width: 52px;
+  height: 66px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.story-info { flex: 1; min-width: 0; }
+.story-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 9px;
+  color: #9A958E;
+  margin-bottom: 2px;
+}
+.story-guide { color: #E4BA82; font-weight: 600; }
+.story-free {
+  font-size: 8.5px;
+  font-weight: 650;
+  color: #E4BA82;
+  background: rgba(228, 186, 130, 0.14);
+  padding: 1.5px 6px;
+  border-radius: 999px;
+}
+.story-title {
+  font-family: "New York", Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #F4EFE7;
+  line-height: 1.18;
+  margin-bottom: 3px;
+}
+.story-desc {
+  font-size: 10px;
+  color: #9A958E;
+  line-height: 1.28;
+  margin-bottom: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story-sample-btn {
+  border: none;
+  background: rgba(228, 186, 130, 0.14);
+  color: #E4BA82;
+  font-size: 9.5px;
+  font-weight: 650;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.story-sample-btn.playing {
+  background: #E4BA82;
+  color: #140D06;
+}
+
+/* --- PHONE 3: SOUNDS MIXER --- */
+.sounds-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.sounds-section-label {
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  color: #E4BA82;
+}
+.sounds-audition-btn {
+  border: none;
+  background: rgba(228, 186, 130, 0.16);
+  color: #E4BA82;
+  font-size: 10px;
+  font-weight: 650;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sounds-audition-btn.playing {
+  background: #E4BA82;
+  color: #140D06;
+}
+.scene-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.scene-btn {
+  text-align: left;
+  padding: 8px 8px;
+  border-radius: 13px;
+  background: #151519;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F4EFE7;
+  cursor: pointer;
+}
+.scene-btn.active {
+  border-color: rgba(228, 186, 130, 0.45);
+  background: #211D19;
+}
+.scene-btn-title { font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+.scene-btn-sub { font-size: 8.5px; color: #9A958E; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sound-grid-9 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.sound-tile {
+  padding: 9px 4px 8px;
+  border-radius: 13px;
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #9A958E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.sound-tile.active {
+  background: linear-gradient(155deg, #241F1B, #161517);
+  border-color: rgba(228, 186, 130, 0.45);
+  color: #F4EFE7;
+}
+.sound-tile-ico { font-size: 14px; line-height: 1; }
+.sound-tile-name { font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+.sound-tile-bar {
+  width: 14px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: width 0.15s ease, background 0.15s ease;
+}
+.sound-tile.active .sound-tile-bar {
+  width: 28px;
+  background: #E4BA82;
+}
+
+.mix-card {
+  background: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 9px 11px;
+  margin-bottom: 8px;
+}
+.mix-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.mix-row:last-child { margin-bottom: 0; }
+.mix-name { font-size: 10px; color: #E8E1D8; width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mix-slider { flex: 1; accent-color: #E4BA82; height: 4px; cursor: pointer; }
+
+.dur-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 0 16px 6px;
+  flex-shrink: 0;
+}
+.dur-pill {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(244, 239, 231, 0.80);
+  cursor: pointer;
+}
+.dur-pill.active { background: #E4BA82; color: #140D06; }
+
+/* --- IN-PHONE LIVE ACTIVE PLAYER OVERLAY (for Drift & Stories) --- */
+.sim-player {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: radial-gradient(circle at 50% 34%, rgba(228, 186, 130, 0.15), #060607 66%);
+  display: none;
+  flex-direction: column;
+  padding: 40px 18px 22px;
+}
+.sim-player.open { display: flex; }
+.sim-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.sim-player-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #F4EFE7;
+}
+.sim-player-sub {
+  font-size: 10.5px;
+  color: #9A958E;
+}
+.sim-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F4EFE7;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sim-player-orb {
+  margin: 10px auto 22px;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(228, 186, 130, 0.45);
+  box-shadow: 0 0 38px rgba(228, 186, 130, 0.18), inset 0 0 24px rgba(228, 186, 130, 0.10);
+  overflow: hidden;
+  position: relative;
+  animation: gentlePulse 4.5s ease-in-out infinite;
+}
+.sim-player-orb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.90;
+}
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 34px rgba(228, 186, 130, 0.15); }
+  50% { transform: scale(1.04); box-shadow: 0 0 52px rgba(228, 186, 130, 0.28); }
+}
+.sim-caption-stage {
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 8px;
+}
+.sim-caption {
+  font-family: "New York", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.38;
+  color: #F7F1E7;
+  transition: opacity 0.4s ease;
+}
+.sim-caption-note {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: #E4BA82;
+  letter-spacing: 0.06em;
+}
+.sim-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+  margin: 16px 0 8px;
+}
+.sim-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #E4BA82;
+  transition: width 0.35s ease;
+}
+.sim-player-vol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 10.5px;
+  color: #9A958E;
+  margin-top: 8px;
+}
+.sim-player-vol input { flex: 1; accent-color: #E4BA82; }
+.sim-player-controls {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 12px;
+}
+.sim-ctrl-main {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: #E4BA82;
+  color: #140D06;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sim-ctrl-sec {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F4EFE7;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1120px) {
+  .phones-section {
+    position: static;
+    width: 100%;
+    left: auto;
+    transform: none;
+    margin: 36px 0 20px;
+  }
+  .phones-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 342px));
+  }
+}

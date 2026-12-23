@@ -1,0 +1,176 @@
+{
+  "drift": {
+    "lumi": [
+      {
+        "file": "./assets/demo/audio/drift/lumi/intro_01.m4a",
+        "text": "Let your eyes rest gently closed.",
+        "dur": 3.26
+      },
+      {
+        "file": "./assets/demo/audio/drift/lumi/w_001.m4a",
+        "text": "A warm wooden spoon.",
+        "dur": 2.38
+      },
+      {
+        "file": "./assets/demo/audio/drift/lumi/w_002.m4a",
+        "text": "A smooth grey river pebble.",
+        "dur": 2.7
+      },
+      {
+        "file": "./assets/demo/audio/drift/lumi/w_003.m4a",
+        "text": "Freshly folded cotton towels.",
+        "dur": 2.78
+      },
+      {
+        "file": "./assets/demo/audio/drift/lumi/w_005.m4a",
+        "text": "A wide green maple leaf.",
+        "dur": 2.62
+      },
+      {
+        "file": "./assets/demo/audio/drift/lumi/w_008.m4a",
+        "text": "A quiet wooden rowboat.",
+        "dur": 2.46
+      },
+      {
+        "file": "./assets/demo/audio/drift/lumi/w_010.m4a",
+        "text": "A slow white cloud.",
+        "dur": 2.38
+      }
+    ],
+    "willow": [
+      {
+        "file": "./assets/demo/audio/drift/willow/intro_01.m4a",
+        "text": "Let your eyes rest gently closed.",
+        "dur": 2.94
+      },
+      {
+        "file": "./assets/demo/audio/drift/willow/w_001.m4a",
+        "text": "A warm wooden spoon.",
+        "dur": 2.38
+      },
+      {
+        "file": "./assets/demo/audio/drift/willow/w_002.m4a",
+        "text": "A smooth grey river pebble.",
+        "dur": 2.54
+      },
+      {
+        "file": "./assets/demo/audio/drift/willow/w_003.m4a",
+        "text": "Freshly folded cotton towels.",
+        "dur": 2.54
+      },
+      {
+        "file": "./assets/demo/audio/drift/willow/w_005.m4a",
+        "text": "A wide green maple leaf.",
+        "dur": 2.54
+      },
+      {
+        "file": "./assets/demo/audio/drift/willow/w_008.m4a",
+        "text": "A quiet wooden rowboat.",
+        "dur": 2.38
+      },
+      {
+        "file": "./assets/demo/audio/drift/willow/w_010.m4a",
+        "text": "A slow white cloud.",
+        "dur": 2.3
+      }
+    ]
+  },
+  "stories": {
+    "glasshouse": [
+      {
+        "file": "./assets/demo/audio/stories/glasshouse/line_018.m4a",
+        "text": "Now picture a quiet garden after dusk.",
+        "dur": 4.08,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/glasshouse/line_019.m4a",
+        "text": "Dusk has settled softly over the garden path.",
+        "dur": 4.09,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/glasshouse/line_020.m4a",
+        "text": "A gentle, steady rain falls out of the dark sky.",
+        "dur": 4.96,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/glasshouse/line_021.m4a",
+        "text": "It is not a storm, only a calm evening drizzle.",
+        "dur": 4.86,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/glasshouse/line_022.m4a",
+        "text": "Between two tall cedar hedges sits a small glasshouse.",
+        "dur": 5.22,
+        "pause": 2.4
+      }
+    ],
+    "watchmaker": [
+      {
+        "file": "./assets/demo/audio/stories/watchmaker/line_014.m4a",
+        "text": "Now picture a quiet upstairs workroom after dark.",
+        "dur": 4.7,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/watchmaker/line_015.m4a",
+        "text": "Cool evening wind brushes lightly past the tall window.",
+        "dur": 5.13,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/watchmaker/line_016.m4a",
+        "text": "Downstairs, the shop front is already dark and locked.",
+        "dur": 4.87,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/watchmaker/line_019.m4a",
+        "text": "Upstairs sits a small oak watchmaker's workbench.",
+        "dur": 4.66,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/watchmaker/line_020.m4a",
+        "text": "A warm brass lamp hangs low above the pale wood.",
+        "dur": 4.92,
+        "pause": 2.4
+      }
+    ],
+    "harbor": [
+      {
+        "file": "./assets/demo/audio/stories/harbor/line_014.m4a",
+        "text": "Now picture a still, dark harbor after sunset.",
+        "dur": 4.77,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/harbor/line_015.m4a",
+        "text": "After dusk, the harbor water turns flat as dark slate.",
+        "dur": 5.38,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/harbor/line_016.m4a",
+        "text": "Tall pier lamps cast long ribbons of gold across the bay.",
+        "dur": 5.12,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/harbor/line_017.m4a",
+        "text": "Beside the cedar pilings waits a small wooden ferry.",
+        "dur": 4.43,
+        "pause": 2.4
+      },
+      {
+        "file": "./assets/demo/audio/stories/harbor/line_018.m4a",
+        "text": "It makes one last unhurried crossing over to the island.",
+        "dur": 4.83,
+        "pause": 2.4
+      }
+    ]
+  }
+}
