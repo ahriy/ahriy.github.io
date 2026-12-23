@@ -146,27 +146,31 @@
       width: 100%;
       height: 340px;
     }
-    .canvas-legend {
+    .canvas-pill {
       position: absolute;
       top: 10px;
       right: 12px;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: .75rem;
+      gap: 8px;
+      align-items: center;
+      font-size: .76rem;
+      font-weight: 650;
       color: var(--secondary);
-      background: rgba(4, 17, 25, .78);
+      background: rgba(4, 17, 25, .82);
       border: 1px solid rgba(41, 66, 77, .85);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       pointer-events: none;
+    }
+    .canvas-pill.target-mode {
+      color: var(--cream);
+      border-color: rgba(255, 240, 202, .45);
     }
     .dot {
       display: inline-block;
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-right: 4px;
       vertical-align: middle;
     }
     .controls-row {
@@ -298,7 +302,7 @@
             "name": "How do I use this free online vocal pitch monitor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Click Start Live Monitor, grant microphone access in your browser, and sing a steady note or melody. Your voice plots in real time across the scrolling piano roll, glowing mint green when within ±15 cents of the nearest note center. Tap any note on the Target Note Strip to hear a reference pitch and highlight that lane on the graph."
+              "text": "Click Start Live Monitor, grant microphone access in your browser, and sing freely to watch your real-time pitch curve, vibrato, note name, Hz frequency, and semitone offset draw across the piano roll. To test matching a specific pitch, tap any note on the Target Note Strip to hear a reference tone, highlight its lane, and measure your accuracy directly against that target note."
             }
           },
           {
@@ -374,9 +378,9 @@
 
             <div class="hud-cents-box">
               <div class="hud-cents-top">
-                <span>-50c Flat</span>
-                <strong id="cents-val">Ready — ±15c In-Tune Zone</strong>
-                <span>+50c Sharp</span>
+                <span id="cents-left-lbl">-50c</span>
+                <strong id="cents-val">Nearest Semitone Offset (0c)</strong>
+                <span id="cents-right-lbl">+50c</span>
               </div>
               <div class="cents-track">
                 <div class="cents-zone"></div>
@@ -386,22 +390,21 @@
 
             <div class="hud-stats">
               <div class="mini-stat">
-                <span>In-Tune</span>
-                <strong id="acc-val">--%</strong>
+                <span id="stat1-lbl">Lowest</span>
+                <strong id="stat1-val">--</strong>
               </div>
               <div class="mini-stat">
-                <span>Avg Drift</span>
-                <strong id="drift-val">--</strong>
+                <span id="stat2-lbl">Highest</span>
+                <strong id="stat2-val">--</strong>
               </div>
             </div>
           </div>
 
           <div class="canvas-stage">
             <canvas id="pitch-canvas" aria-label="Scrolling vocal pitch monitor graph"></canvas>
-            <div class="canvas-legend">
-              <span><i class="dot" style="background:#64e2c3;"></i>In Tune (±15c)</span>
-              <span><i class="dot" style="background:#fff0ca;"></i>Close (±35c)</span>
-              <span><i class="dot" style="background:#ff5548;"></i>Off Pitch</span>
+            <div class="canvas-pill" id="canvas-pill">
+              <i class="dot" style="background:#64e2c3;"></i>
+              <span id="canvas-pill-text">Free Pitch Trace</span>
             </div>
           </div>
 
@@ -570,9 +573,15 @@
     const solfegeVal = document.getElementById("solfege-val");
     const hzVal = document.getElementById("hz-val");
     const centsVal = document.getElementById("cents-val");
+    const centsLeftLbl = document.getElementById("cents-left-lbl");
+    const centsRightLbl = document.getElementById("cents-right-lbl");
     const needleEl = document.getElementById("cents-needle");
-    const accVal = document.getElementById("acc-val");
-    const driftVal = document.getElementById("drift-val");
+    const stat1Lbl = document.getElementById("stat1-lbl");
+    const stat1Val = document.getElementById("stat1-val");
+    const stat2Lbl = document.getElementById("stat2-lbl");
+    const stat2Val = document.getElementById("stat2-val");
+    const canvasPill = document.getElementById("canvas-pill");
+    const canvasPillText = document.getElementById("canvas-pill-text");
     const statusNote = document.getElementById("status-note");
 
     const MAX_POINTS = 260;
@@ -590,9 +599,10 @@
     let autoCenterMidi = 60;
     let demoPhase = 0;
 
-    let voicedFrames = 0;
-    let inTuneFrames = 0;
-    let centsSum = 0;
+    let sessionLowMidi = null;
+    let sessionHighMidi = null;
+    let targetFrames = 0;
+    let onTargetFrames = 0;
     let lastValidMidi = null;
 
     function midiToName(midi) {
@@ -661,6 +671,29 @@
       return sampleRate / refinedLag;
     }
 
+    function updateStatsUI() {
+      if (targetMidi !== null) {
+        const tName = midiToName(targetMidi);
+        stat1Lbl.textContent = "Target";
+        stat1Val.textContent = tName;
+        stat2Lbl.textContent = "On Target";
+        stat2Val.textContent = targetFrames > 0 ? `${Math.round((onTargetFrames / targetFrames) * 100)}%` : "--%";
+        centsLeftLbl.textContent = `Below ${tName}`;
+        centsRightLbl.textContent = `Above ${tName}`;
+        canvasPill.classList.add("target-mode");
+        canvasPillText.textContent = `Target Practice: ${tName} (±15c)`;
+      } else {
+        stat1Lbl.textContent = "Lowest";
+        stat1Val.textContent = sessionLowMidi !== null ? midiToName(sessionLowMidi) : "--";
+        stat2Lbl.textContent = "Highest";
+        stat2Val.textContent = sessionHighMidi !== null ? midiToName(sessionHighMidi) : "--";
+        centsLeftLbl.textContent = "-50c";
+        centsRightLbl.textContent = "+50c";
+        canvasPill.classList.remove("target-mode");
+        canvasPillText.textContent = "Free Pitch Trace";
+      }
+    }
+
     function pushPitchSample(midiFloat, hz) {
       if (midiFloat === null) {
         points.push(null);
@@ -668,7 +701,7 @@
         lastValidMidi = null;
         return;
       }
-      // Light anti-spike median/damping for octave glitch resilience in browser audio
+      // Light anti-spike filter for single-frame octave glitches in browser audio
       if (lastValidMidi !== null && Math.abs(midiFloat - lastValidMidi) > 10.5 && Math.abs(Math.abs(midiFloat - lastValidMidi) - 12) < 1.2) {
         points.push(null);
         if (points.length > MAX_POINTS) points.shift();
@@ -677,8 +710,9 @@
       lastValidMidi = midiFloat;
 
       const midiRound = Math.round(midiFloat);
-      const cents = Math.round((midiFloat - midiRound) * 100);
-      points.push({ midi: midiFloat, cents });
+      const nearestCents = Math.round((midiFloat - midiRound) * 100);
+      const onTarget = targetMidi !== null ? Math.abs((midiFloat - targetMidi) * 100) <= 15 : null;
+      points.push({ midi: midiFloat, onTarget });
       if (points.length > MAX_POINTS) points.shift();
 
       if (rangeSelect.value === "auto") {
@@ -688,25 +722,39 @@
         maxMidiView = autoCenterMidi + 10;
       }
 
-      voicedFrames++;
-      if (Math.abs(cents) <= 15) inTuneFrames++;
-      centsSum += cents;
+      if (midiRound >= 36 && midiRound <= 88) {
+        if (sessionLowMidi === null || midiRound < sessionLowMidi) sessionLowMidi = midiRound;
+        if (sessionHighMidi === null || midiRound > sessionHighMidi) sessionHighMidi = midiRound;
+      }
 
       noteVal.textContent = midiToName(midiRound);
       solfegeVal.textContent = midiToSolfege(midiRound);
       hzVal.textContent = `${hz.toFixed(1)} Hz`;
-      const sign = cents >= 0 ? "+" : "";
-      const verdict = Math.abs(cents) <= 15 ? "In Tune" : (cents < 0 ? "Flat" : "Sharp");
-      centsVal.textContent = `${sign}${cents} cents · ${verdict}`;
 
-      const clamped = Math.max(-50, Math.min(50, cents));
-      needleEl.style.left = `${50 + clamped}%`;
-      needleEl.classList.toggle("in-tune", Math.abs(cents) <= 15);
-      needleEl.classList.toggle("off-far", Math.abs(cents) > 35);
+      if (targetMidi !== null) {
+        const tName = midiToName(targetMidi);
+        const diffCents = Math.round((midiFloat - targetMidi) * 100);
+        targetFrames++;
+        if (Math.abs(diffCents) <= 15) onTargetFrames++;
+        const sign = diffCents >= 0 ? "+" : "";
+        if (Math.abs(diffCents) <= 15) {
+          centsVal.textContent = `On ${tName} (${sign}${diffCents}c)`;
+        } else {
+          centsVal.textContent = `${sign}${diffCents}c vs ${tName}`;
+        }
+        const clamped = Math.max(-50, Math.min(50, diffCents));
+        needleEl.style.left = `${50 + clamped}%`;
+        needleEl.classList.toggle("in-tune", Math.abs(diffCents) <= 15);
+        needleEl.classList.toggle("off-far", Math.abs(diffCents) > 50);
+      } else {
+        const sign = nearestCents >= 0 ? "+" : "";
+        centsVal.textContent = `${midiToName(midiRound)} · ${sign}${nearestCents}c from semitone center`;
+        const clamped = Math.max(-50, Math.min(50, nearestCents));
+        needleEl.style.left = `${50 + clamped}%`;
+        needleEl.classList.remove("in-tune", "off-far");
+      }
 
-      accVal.textContent = `${Math.round((inTuneFrames / voicedFrames) * 100)}%`;
-      const avgD = Math.round(centsSum / voicedFrames);
-      driftVal.textContent = `${avgD >= 0 ? "+" : ""}${avgD}c`;
+      updateStatsUI();
     }
 
     function resizeCanvas() {
@@ -721,11 +769,9 @@
       return { w, h, dpr };
     }
 
-    function colorForCents(c) {
-      const a = Math.abs(c);
-      if (a <= 15) return "#64e2c3";
-      if (a <= 35) return "#fff0ca";
-      return "#ff5548";
+    function colorForPoint(pt) {
+      if (targetMidi === null) return "#64e2c3";
+      return Math.abs((pt.midi - targetMidi) * 100) <= 15 ? "#64e2c3" : "#fff0ca";
     }
 
     function draw() {
@@ -819,19 +865,19 @@
         const x = leftRail + i * stepX;
         const y = midiToY(pt.midi);
         if (lastPt && Math.abs(pt.midi - lastPt.midi) < 6) {
-          ctx.strokeStyle = colorForCents(pt.cents);
+          ctx.strokeStyle = colorForPoint(pt);
           ctx.lineWidth = 3.2;
           ctx.beginPath();
           ctx.moveTo(lastPt.x, lastPt.y);
           ctx.lineTo(x, y);
           ctx.stroke();
         }
-        lastPt = { x, y, midi: pt.midi, cents: pt.cents };
+        lastPt = { x, y, midi: pt.midi };
       }
 
       // Glowing live head marker
       if (lastPt) {
-        ctx.fillStyle = colorForCents(lastPt.cents);
+        ctx.fillStyle = colorForPoint(lastPt);
         ctx.beginPath();
         ctx.arc(lastPt.x, lastPt.y, 5.5, 0, Math.PI * 2);
         ctx.fill();
@@ -956,18 +1002,18 @@
 
     clearBtn.addEventListener("click", () => {
       points.fill(null);
-      voicedFrames = 0;
-      inTuneFrames = 0;
-      centsSum = 0;
+      sessionLowMidi = null;
+      sessionHighMidi = null;
+      targetFrames = 0;
+      onTargetFrames = 0;
       lastValidMidi = null;
       noteVal.textContent = "--";
       solfegeVal.textContent = "Do–Ti";
       hzVal.textContent = "0.0 Hz";
-      centsVal.textContent = "Ready — ±15c In-Tune Zone";
+      centsVal.textContent = targetMidi !== null ? `Target: ${midiToName(targetMidi)} (±15c)` : "Nearest Semitone Offset (0c)";
       needleEl.style.left = "50%";
       needleEl.classList.remove("in-tune", "off-far");
-      accVal.textContent = "--%";
-      driftVal.textContent = "--";
+      updateStatsUI();
     });
 
     rangeSelect.addEventListener("change", applyWindowPreset);
@@ -980,7 +1026,14 @@
 
     clearTargetBtn.addEventListener("click", () => {
       targetMidi = null;
+      targetFrames = 0;
+      onTargetFrames = 0;
       targetKeysEl.querySelectorAll(".tkey").forEach(b => b.classList.remove("selected"));
+      centsVal.textContent = "Nearest Semitone Offset (0c)";
+      needleEl.style.left = "50%";
+      needleEl.classList.remove("in-tune", "off-far");
+      updateStatsUI();
+      statusNote.textContent = "Returned to Free Pitch Trace mode — showing objective live pitch curve and semitone offset.";
     });
 
     targetKeysEl.addEventListener("click", async (e) => {
@@ -988,6 +1041,8 @@
       if (!btn) return;
       const midi = Number(btn.dataset.midi);
       targetMidi = midi;
+      targetFrames = 0;
+      onTargetFrames = 0;
       targetKeysEl.querySelectorAll(".tkey").forEach(b => b.classList.toggle("selected", b === btn));
       if (rangeSelect.value === "auto" && (midi < minMidiView + 2 || midi > maxMidiView - 2)) {
         autoCenterMidi = midi;
@@ -1011,22 +1066,24 @@
         osc.start(now);
         osc.stop(now + 0.92);
       } catch (_) {}
-      statusNote.textContent = `Target lane set to ${midiToName(midi)} (${midiToSolfege(midi)}, ${freq.toFixed(1)} Hz) — try holding your pitch line inside the highlighted bar.`;
+      centsVal.textContent = `Target: ${midiToName(midi)} (±15c)`;
+      updateStatsUI();
+      statusNote.textContent = `Target lane locked to ${midiToName(midi)} (${midiToSolfege(midi)}, ${freq.toFixed(1)} Hz) — deviation is now measured directly against ${midiToName(midi)}.`;
     });
 
-    // Seed an inviting subtle resting demo trace on initial load so visitors see the piano roll immediately
+    // Seed an inviting resting trace on initial load without polluting session stats
     for (let i = 0; i < 90; i++) stepDemo();
-    voicedFrames = 0;
-    inTuneFrames = 0;
-    centsSum = 0;
-    accVal.textContent = "--%";
-    driftVal.textContent = "--";
+    sessionLowMidi = null;
+    sessionHighMidi = null;
+    targetFrames = 0;
+    onTargetFrames = 0;
     noteVal.textContent = "--";
     solfegeVal.textContent = "Do–Ti";
     hzVal.textContent = "0.0 Hz";
-    centsVal.textContent = "Ready — ±15c In-Tune Zone";
+    centsVal.textContent = "Nearest Semitone Offset (0c)";
     needleEl.style.left = "50%";
     needleEl.classList.remove("in-tune", "off-far");
+    updateStatsUI();
 
     applyWindowPreset();
     loop();
