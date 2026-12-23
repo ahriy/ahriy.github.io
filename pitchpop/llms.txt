@@ -13,6 +13,7 @@
 
 ## Key Pages
 - [PitchPop Home](https://ahriy.github.io/pitchpop/): Full product overview, screenshots, free vs. Pro feature matrix, and FAQ
+- [Free Online Vocal Pitch Monitor](https://ahriy.github.io/pitchpop/online-vocal-pitch-monitor/): Free browser real-time scrolling piano-roll vocal pitch monitor with note names, Hz, ±cents accuracy gauge, Do–Re–Mi solfege rail, target-note strip, and visual demo mode (100% local, zero uploads)
 - [Free Online Vocal Range Test](https://ahriy.github.io/pitchpop/vocal-range-test/): Free browser Web Audio vocal range test and real-time pitch detector (Hz, ±cents, lowest/highest note, voice type)
 - [Real-Time Vocal Pitch Monitor](https://ahriy.github.io/pitchpop/vocal-pitch-monitor/): How Core ML pitch tracking displays note names, frequency (Hz), cent deviation, vibrato contour, Do–Re–Mi solfege, wired Ear Monitor, A/B take comparison, and vocal-to-MIDI transcription
 - [22-Stage Vocal Academy (98 Lessons)](https://ahriy.github.io/pitchpop/singing-lessons/): Curriculum breakdown across 4 Units (Unit 01 Practical Music Theory & Pitch, Unit 02 Breath Stability & Glide Control, Unit 03 Intervals, Melody & Rhythm Runs, Unit 04 Tonality & Harmony Mastery) plus 4 daily vocal warm-ups
