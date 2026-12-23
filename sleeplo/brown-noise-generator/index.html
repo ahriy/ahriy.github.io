@@ -307,13 +307,30 @@
         chGains.pink = pinkG;
       }
 
-      function syncGains() {
-        if (!ctx) return;
+      function safeRamp(param, target, durSec) {
+        if (!ctx || !param) return;
         const now = ctx.currentTime;
+        const t = Number.isFinite(target) ? Math.max(0, target) : 0;
+        try {
+          param.cancelScheduledValues(now);
+          if (!durSec || durSec <= 0) {
+            param.setValueAtTime(t, now);
+            return;
+          }
+          const cur = Number.isFinite(param.value) ? Math.max(0, param.value) : 0;
+          param.setValueAtTime(cur, now);
+          param.linearRampToValueAtTime(t, now + durSec);
+        } catch (_) {
+          param.value = t;
+        }
+      }
+
+      function syncGains(durSec = 0) {
+        if (!ctx) return;
         const scales = { brown: 0.42, rain: 0.36, fan: 0.34, pink: 0.30 };
         for (const k of Object.keys(levels)) {
           if (chGains[k]) {
-            chGains[k].gain.setTargetAtTime((levels[k] / 100) * scales[k], now, 0.12);
+            safeRamp(chGains[k].gain, (levels[k] / 100) * scales[k], durSec);
           }
         }
       }
@@ -331,9 +348,8 @@
       function startPlayback() {
         initAudio();
         if (ctx.state === "suspended") ctx.resume();
-        syncGains();
-        masterGain.gain.cancelScheduledValues(ctx.currentTime);
-        masterGain.gain.setTargetAtTime(0.85, ctx.currentTime, 0.5);
+        syncGains(0.08);
+        safeRamp(masterGain.gain, 0.85, 0.35);
         playing = true;
         playBtn.textContent = "Pause";
         if (timerMinutes > 0) {
@@ -352,7 +368,7 @@
         playBtn.textContent = "Play Soundscape";
         timerDisplay.textContent = msg || "Paused";
         if (masterGain && ctx) {
-          masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4);
+          safeRamp(masterGain.gain, 0, 0.35);
         }
       }
 

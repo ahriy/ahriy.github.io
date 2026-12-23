@@ -5,22 +5,49 @@
   let manifest = null;
   let audioCtx = null;
   let dspMaster = null;
+  let voiceGain = null;
   let dspNodes = {};
   let activeOwner = null; // "drift" | "story" | "sounds" | "sample" | null
-  let currentVoiceAudio = null;
+  let currentVoiceAudio = null; // HTMLAudioElement fallback
+  let currentVoiceSource = null; // Web Audio AudioBufferSourceNode
+  let voicePlayToken = 0;
+  const decodedVoiceCache = new Map();
   let stepTimeout = null;
 
-  // --- Shared Web Audio Stereo DSP Engine (9 real-time layers) ---
+  // --- Shared Web Audio Stereo DSP + Voice Engine (iOS WebKit safe: zero setTargetAtTime) ---
+  function safeRamp(param, target, durSec) {
+    if (!audioCtx || !param) return;
+    const now = audioCtx.currentTime;
+    const safeTarget = Number.isFinite(target) ? Math.max(0, target) : 0;
+    try {
+      param.cancelScheduledValues(now);
+      if (!durSec || durSec <= 0) {
+        param.setValueAtTime(safeTarget, now);
+        return;
+      }
+      const cur = Number.isFinite(param.value) ? Math.max(0, param.value) : 0;
+      param.setValueAtTime(cur, now);
+      param.linearRampToValueAtTime(safeTarget, now + durSec);
+    } catch (_) {
+      param.value = safeTarget;
+    }
+  }
+
   function ensureCtx() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AC();
       dspMaster = audioCtx.createGain();
-      dspMaster.gain.value = 0.0001;
+      dspMaster.gain.value = 0;
       dspMaster.connect(audioCtx.destination);
+      voiceGain = audioCtx.createGain();
+      voiceGain.gain.value = 0.94;
+      voiceGain.connect(audioCtx.destination);
       initDspLayers();
     }
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
   }
 
   function makeLoopBuf(secs, fn) {
@@ -198,29 +225,101 @@
     );
   }
 
-  function setDspMix(layerMap, masterLevel) {
+  function setDspMix(layerMap, masterLevel, rampSec = 0.14) {
     ensureCtx();
-    const now = audioCtx.currentTime;
     for (const key of Object.keys(dspNodes)) {
       const lvl = layerMap[key] || 0;
       const node = dspNodes[key];
-      node.gain.gain.setTargetAtTime(lvl * node.scale, now, 0.18);
+      safeRamp(node.gain.gain, lvl * node.scale, rampSec);
     }
-    dspMaster.gain.setTargetAtTime(masterLevel, now, 0.25);
+    safeRamp(dspMaster.gain, masterLevel, rampSec);
+  }
+
+  function setSingleLayerGain(key, lvl) {
+    ensureCtx();
+    const node = dspNodes[key];
+    if (!node) return;
+    safeRamp(node.gain.gain, Math.max(0, Math.min(1, lvl)) * node.scale, 0);
+    // Ensure master stays audible if sounds are active
+    if (soundsPlaying) {
+      safeRamp(dspMaster.gain, 0.85, 0);
+    }
   }
 
   function stopDsp() {
     if (dspMaster && audioCtx) {
-      dspMaster.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.22);
+      safeRamp(dspMaster.gain, 0, 0.16);
+    }
+  }
+
+  function setVoiceVolume(vol01) {
+    const v = Math.max(0.05, Math.min(1, Number(vol01) || 0.92));
+    if (voiceGain && audioCtx) {
+      safeRamp(voiceGain.gain, v, 0);
+    }
+    if (currentVoiceAudio) {
+      try { currentVoiceAudio.volume = v; } catch (_) {}
     }
   }
 
   function stopVoice() {
+    voicePlayToken++;
     clearTimeout(stepTimeout);
+    if (currentVoiceSource) {
+      try {
+        currentVoiceSource.onended = null;
+        currentVoiceSource.stop();
+        currentVoiceSource.disconnect();
+      } catch (_) {}
+      currentVoiceSource = null;
+    }
     if (currentVoiceAudio) {
       currentVoiceAudio.onended = null;
       currentVoiceAudio.pause();
       currentVoiceAudio = null;
+    }
+  }
+
+  async function playVoiceClip(url, vol01, onEnded) {
+    stopVoice();
+    const token = voicePlayToken;
+    ensureCtx();
+    setVoiceVolume(vol01);
+    try {
+      let buffer = decodedVoiceCache.get(url);
+      if (!buffer) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("fetch failed");
+        const arr = await res.arrayBuffer();
+        if (token !== voicePlayToken) return;
+        buffer = await new Promise((resolve, reject) => {
+          const p = audioCtx.decodeAudioData(arr.slice(0), resolve, reject);
+          if (p && typeof p.then === "function") p.then(resolve, reject);
+        });
+        decodedVoiceCache.set(url, buffer);
+      }
+      if (token !== voicePlayToken) return;
+      if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(voiceGain);
+      currentVoiceSource = src;
+      src.onended = () => {
+        if (token !== voicePlayToken) return;
+        if (currentVoiceSource === src) currentVoiceSource = null;
+        if (onEnded) onEnded();
+      };
+      src.start(0);
+    } catch (_) {
+      if (token !== voicePlayToken) return;
+      const audio = new Audio(url);
+      try { audio.volume = Math.max(0.05, Math.min(1, vol01)); } catch (__) {}
+      currentVoiceAudio = audio;
+      audio.onended = () => {
+        if (token !== voicePlayToken) return;
+        if (onEnded) onEnded();
+      };
+      audio.play().catch(() => {});
     }
   }
 
@@ -310,17 +409,13 @@
     const pauseSec = (DRIFT_PACES[driftPaceIdx].pauseMs / 1000 + Math.min(driftCueIdx * 0.4, 2.5)).toFixed(1);
     document.getElementById("drift-caption-note").textContent = `Cue ${(driftCueIdx % list.length) + 1} of ${list.length} · Next pause ${pauseSec}s`;
 
-    stopVoice();
-    const audio = new Audio(item.file);
-    audio.volume = Number(document.getElementById("drift-vol").value) / 100;
-    currentVoiceAudio = audio;
-    audio.onended = () => {
+    const vol = Number(document.getElementById("drift-vol").value) / 100;
+    playVoiceClip(item.file, vol, () => {
       if (!driftPlaying) return;
       const delay = DRIFT_PACES[driftPaceIdx].pauseMs + Math.min(driftCueIdx * 400, 2500);
       driftCueIdx++;
       stepTimeout = setTimeout(playDriftCue, delay);
-    };
-    audio.play().catch(() => {});
+    });
   }
 
   async function openDriftPlayer() {
@@ -328,6 +423,7 @@
     activeOwner = "drift";
     driftPlaying = true;
     driftCueIdx = 0;
+    ensureCtx();
     const g = DRIFT_GUIDES[driftGuideIdx];
     const bed = DRIFT_BEDS[driftBedIdx];
     document.getElementById("drift-player-img").src = g.img;
@@ -337,7 +433,7 @@
     const playerEl = document.getElementById("drift-player");
     playerEl.classList.add("open");
     playerEl.closest(".sim-screen")?.classList.add("player-open");
-    setIslandLive(1, "DRIFTING");
+    setIslandLive(3, "DRIFTING");
     if (bed.key !== "silence") {
       setDspMix({ [bed.key]: 0.55 }, 0.48);
     } else {
@@ -390,13 +486,13 @@
       stopVoice();
       stopDsp();
       document.getElementById("drift-play-toggle").textContent = "▶";
-      setIslandLive(1, "PAUSED");
+      setIslandLive(3, "PAUSED");
     } else {
       driftPlaying = true;
       document.getElementById("drift-play-toggle").textContent = "❚❚";
       const bed = DRIFT_BEDS[driftBedIdx];
       if (bed.key !== "silence") setDspMix({ [bed.key]: 0.55 }, 0.48);
-      setIslandLive(1, "DRIFTING");
+      setIslandLive(3, "DRIFTING");
       playDriftCue();
     }
   });
@@ -407,8 +503,8 @@
     playDriftCue();
   });
   document.getElementById("drift-vol").addEventListener("input", (e) => {
-    if (currentVoiceAudio && activeOwner === "drift") {
-      currentVoiceAudio.volume = Number(e.target.value) / 100;
+    if (activeOwner === "drift") {
+      setVoiceVolume(Number(e.target.value) / 100);
     }
   });
   document.getElementById("drift-sample-btn").addEventListener("click", async (e) => {
@@ -419,6 +515,7 @@
     }
     stopEverything("sample");
     activeOwner = "sample";
+    ensureCtx();
     await ensureManifest();
     if (!manifest || activeOwner !== "sample") return;
     const g = DRIFT_GUIDES[driftGuideIdx];
@@ -426,16 +523,13 @@
     if (!clip) return;
     btn.classList.add("playing");
     btn.textContent = "■ Stop";
-    setIslandLive(1, "SAMPLE");
-    const a = new Audio(clip.file);
-    currentVoiceAudio = a;
-    a.onended = () => {
+    setIslandLive(3, "SAMPLE");
+    playVoiceClip(clip.file, 0.94, () => {
       btn.classList.remove("playing");
       btn.textContent = "▶ Sample";
       setIslandLive(0, "");
       activeOwner = null;
-    };
-    a.play().catch(() => {});
+    });
   });
 
   // =========================================================================
@@ -465,20 +559,16 @@
     document.getElementById("story-progress").style.width = `${Math.round(((storyBeatIdx % list.length) + 1) / list.length * 100)}%`;
     document.getElementById("story-caption-note").textContent = `Opening excerpt ${(storyBeatIdx % list.length) + 1} of ${list.length} · Full 25-min story in iOS app`;
 
-    stopVoice();
-    const audio = new Audio(beat.file);
-    audio.volume = Number(document.getElementById("story-vol").value) / 100;
-    currentVoiceAudio = audio;
-    audio.onended = () => {
+    const vol = Number(document.getElementById("story-vol").value) / 100;
+    playVoiceClip(beat.file, vol, () => {
       if (!storyPlaying) return;
       storyBeatIdx++;
       if (storyBeatIdx >= list.length) {
-        document.getElementById("story-caption-note").textContent = "Web excerpt finished · Rain continues softly";
+        document.getElementById("story-caption-note").textContent = "Web excerpt finished · Ambience continues softly";
         return;
       }
       stepTimeout = setTimeout(playStoryBeat, Math.round((beat.pause || 2.2) * 1000));
-    };
-    audio.play().catch(() => {});
+    });
   }
 
   async function openStoryPlayer() {
@@ -486,6 +576,7 @@
     activeOwner = "story";
     storyPlaying = true;
     storyBeatIdx = 0;
+    ensureCtx();
     const st = STORIES[selectedStory];
     document.getElementById("story-player-img").src = st.img;
     document.getElementById("story-player-title").textContent = st.title;
@@ -494,7 +585,7 @@
     const playerEl = document.getElementById("story-player");
     playerEl.classList.add("open");
     playerEl.closest(".sim-screen")?.classList.add("player-open");
-    setIslandLive(2, "STORY");
+    setIslandLive(1, "STORY");
     setDspMix({ [st.bed]: 0.58 }, 0.45);
     await ensureManifest();
     if (storyPlaying && activeOwner === "story") playStoryBeat();
@@ -530,24 +621,22 @@
       }
       stopEverything("sample");
       activeOwner = "sample";
+      ensureCtx();
       await ensureManifest();
       if (!manifest || activeOwner !== "sample") return;
       const beat = (manifest.stories[key] || [])[0];
       if (!beat) return;
       btn.classList.add("playing");
       btn.textContent = "■ Stop";
-      setIslandLive(2, "SAMPLE");
+      setIslandLive(1, "SAMPLE");
       setDspMix({ [STORIES[key].bed]: 0.48 }, 0.40);
-      const a = new Audio(beat.file);
-      currentVoiceAudio = a;
-      a.onended = () => {
+      playVoiceClip(beat.file, 0.94, () => {
         btn.classList.remove("playing");
         btn.textContent = "▶ Sample";
         stopDsp();
         setIslandLive(0, "");
         activeOwner = null;
-      };
-      a.play().catch(() => {});
+      });
     });
   });
   document.getElementById("story-begin-btn").addEventListener("click", openStoryPlayer);
@@ -559,13 +648,13 @@
       stopVoice();
       stopDsp();
       document.getElementById("story-play-toggle").textContent = "▶";
-      setIslandLive(2, "PAUSED");
+      setIslandLive(1, "PAUSED");
     } else {
       storyPlaying = true;
       if (manifest && storyBeatIdx >= (manifest.stories[selectedStory] || []).length) storyBeatIdx = 0;
       document.getElementById("story-play-toggle").textContent = "❚❚";
       setDspMix({ [st.bed]: 0.58 }, 0.45);
-      setIslandLive(2, "STORY");
+      setIslandLive(1, "STORY");
       playStoryBeat();
     }
   });
@@ -579,8 +668,8 @@
     playStoryBeat();
   });
   document.getElementById("story-vol").addEventListener("input", (e) => {
-    if (currentVoiceAudio && activeOwner === "story") {
-      currentVoiceAudio.volume = Number(e.target.value) / 100;
+    if (activeOwner === "story") {
+      setVoiceVolume(Number(e.target.value) / 100);
     }
   });
 
@@ -624,12 +713,15 @@
       const row = document.createElement("div");
       row.className = "mix-row";
       row.innerHTML = `<span class="mix-name">${SOUND_LABELS[k]}</span><input class="mix-slider" type="range" min="15" max="100" value="${Math.round(soundMix[k] * 100)}" data-sound="${k}">`;
-      row.querySelector("input").addEventListener("input", (e) => {
+      const sl = row.querySelector("input");
+      const onMixSlide = (e) => {
         soundMix[k] = Number(e.target.value) / 100;
         const tile = document.querySelector(`.sound-tile[data-sound="${k}"] .sound-tile-bar`);
         if (tile) tile.style.width = `${Math.max(14, Math.round(soundMix[k] * 34))}px`;
-        if (soundsPlaying) setDspMix(soundMix, 0.85);
-      });
+        if (soundsPlaying) setSingleLayerGain(k, soundMix[k]);
+      };
+      sl.addEventListener("input", onMixSlide);
+      sl.addEventListener("change", onMixSlide);
       mixBox.appendChild(row);
     }
     const audBtn = document.getElementById("sounds-audition-btn");
@@ -645,8 +737,8 @@
     stopEverything("sounds");
     activeOwner = "sounds";
     soundsPlaying = true;
-    setDspMix(soundMix, 0.85);
-    setIslandLive(3, "MIXING");
+    setDspMix(soundMix, 0.85, 0.14);
+    setIslandLive(2, "MIXING");
     renderSoundMixerUI();
   }
 
