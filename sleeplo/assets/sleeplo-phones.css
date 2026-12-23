@@ -609,19 +609,23 @@
 /* --- IN-PHONE LIVE ACTIVE PLAYER OVERLAY (for Drift & Stories) --- */
 .sim-player {
   position: absolute;
-  inset: 0;
+  top: 36px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 30;
-  background: radial-gradient(circle at 50% 34%, rgba(228, 186, 130, 0.15), #060607 66%);
+  background-color: #0B0A0B;
+  background-image: radial-gradient(circle at 50% 32%, rgba(228, 186, 130, 0.16), #060607 68%);
   display: none;
   flex-direction: column;
-  padding: 40px 18px 22px;
+  padding: 14px 18px 22px;
 }
 .sim-player.open { display: flex; }
 .sim-player-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 .sim-player-title {
   font-size: 13px;
