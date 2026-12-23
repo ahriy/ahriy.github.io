@@ -243,7 +243,7 @@
     if (exceptOwner !== "sounds") stopDsp();
     document.querySelectorAll(".drift-sample-btn.playing, .story-sample-btn.playing").forEach((b) => {
       b.classList.remove("playing");
-      b.textContent = "Sample";
+      b.textContent = "▶ Sample";
     });
     if (!exceptOwner) {
       activeOwner = null;
@@ -295,7 +295,7 @@
     document.getElementById("drift-note-for").textContent = `NOTE FOR ${g.name.toUpperCase()}`;
     document.getElementById("drift-pace-chip").textContent = DRIFT_PACES[driftPaceIdx].label + " ↕";
     document.getElementById("drift-bed-chip").textContent = DRIFT_BEDS[driftBedIdx].label + " ↕";
-    document.getElementById("drift-begin-btn").textContent = `Begin with ${g.name}`;
+    document.getElementById("drift-begin-btn").textContent = `▶ Begin with ${g.name}`;
     document.querySelectorAll(".drift-dot").forEach((d, idx) => d.classList.toggle("active", idx === driftGuideIdx));
   }
 
@@ -334,7 +334,9 @@
     document.getElementById("drift-player-title").textContent = `${g.name} · Mind Drift`;
     document.getElementById("drift-player-sub").textContent = `${DRIFT_PACES[driftPaceIdx].label} · ${bed.label}`;
     document.getElementById("drift-play-toggle").textContent = "❚❚";
-    document.getElementById("drift-player").classList.add("open");
+    const playerEl = document.getElementById("drift-player");
+    playerEl.classList.add("open");
+    playerEl.closest(".sim-screen")?.classList.add("player-open");
     setIslandLive(1, "DRIFTING");
     if (bed.key !== "silence") {
       setDspMix({ [bed.key]: 0.55 }, 0.48);
@@ -347,7 +349,9 @@
 
   function closeDriftPlayer(clearIsland = true) {
     driftPlaying = false;
-    document.getElementById("drift-player").classList.remove("open");
+    const playerEl = document.getElementById("drift-player");
+    playerEl.classList.remove("open");
+    playerEl.closest(".sim-screen")?.classList.remove("player-open");
     if (activeOwner === "drift") {
       stopVoice();
       stopDsp();
@@ -363,6 +367,12 @@
   document.getElementById("drift-next").addEventListener("click", () => {
     driftGuideIdx = (driftGuideIdx + 1) % DRIFT_GUIDES.length;
     renderDriftHome();
+  });
+  document.querySelectorAll(".drift-dot").forEach((dot, idx) => {
+    dot.addEventListener("click", () => {
+      driftGuideIdx = idx;
+      renderDriftHome();
+    });
   });
   document.getElementById("drift-pace-chip").addEventListener("click", () => {
     driftPaceIdx = (driftPaceIdx + 1) % DRIFT_PACES.length;
@@ -415,13 +425,13 @@
     const clip = (manifest.drift[g.key] || [])[1] || (manifest.drift[g.key] || [])[0];
     if (!clip) return;
     btn.classList.add("playing");
-    btn.textContent = "Stop";
+    btn.textContent = "■ Stop";
     setIslandLive(1, "SAMPLE");
     const a = new Audio(clip.file);
     currentVoiceAudio = a;
     a.onended = () => {
       btn.classList.remove("playing");
-      btn.textContent = "Sample";
+      btn.textContent = "▶ Sample";
       setIslandLive(0, "");
       activeOwner = null;
     };
@@ -443,7 +453,7 @@
   function selectStory(key) {
     selectedStory = key;
     document.querySelectorAll(".story-card").forEach((c) => c.classList.toggle("selected", c.dataset.story === key));
-    document.getElementById("story-begin-btn").textContent = `Begin Story · ${STORIES[key].guide}`;
+    document.getElementById("story-begin-btn").textContent = `▶ Begin Story · ${STORIES[key].guide}`;
   }
 
   function playStoryBeat() {
@@ -481,7 +491,9 @@
     document.getElementById("story-player-title").textContent = st.title;
     document.getElementById("story-player-sub").textContent = `${st.guide} · ${st.bedName}`;
     document.getElementById("story-play-toggle").textContent = "❚❚";
-    document.getElementById("story-player").classList.add("open");
+    const playerEl = document.getElementById("story-player");
+    playerEl.classList.add("open");
+    playerEl.closest(".sim-screen")?.classList.add("player-open");
     setIslandLive(2, "STORY");
     setDspMix({ [st.bed]: 0.58 }, 0.45);
     await ensureManifest();
@@ -490,7 +502,9 @@
 
   function closeStoryPlayer(clearIsland = true) {
     storyPlaying = false;
-    document.getElementById("story-player").classList.remove("open");
+    const playerEl = document.getElementById("story-player");
+    playerEl.classList.remove("open");
+    playerEl.closest(".sim-screen")?.classList.remove("player-open");
     if (activeOwner === "story") {
       stopVoice();
       stopDsp();
@@ -521,14 +535,14 @@
       const beat = (manifest.stories[key] || [])[0];
       if (!beat) return;
       btn.classList.add("playing");
-      btn.textContent = "Playing";
+      btn.textContent = "■ Stop";
       setIslandLive(2, "SAMPLE");
       setDspMix({ [STORIES[key].bed]: 0.48 }, 0.40);
       const a = new Audio(beat.file);
       currentVoiceAudio = a;
       a.onended = () => {
         btn.classList.remove("playing");
-        btn.textContent = "Sample";
+        btn.textContent = "▶ Sample";
         stopDsp();
         setIslandLive(0, "");
         activeOwner = null;
@@ -623,8 +637,8 @@
     audBtn.classList.toggle("playing", soundsPlaying);
     audBtn.textContent = soundsPlaying ? "❚❚ Listening" : "▶ Audition";
     ctaBtn.textContent = soundsPlaying
-      ? `Pause Soundscape (${soundsDur === 0 ? "∞" : soundsDur + "m"})`
-      : "Play Soundscape";
+      ? `❚❚ Pause Soundscape (${soundsDur === 0 ? "∞" : soundsDur + "m"})`
+      : "▶ Play Soundscape";
   }
 
   function startSoundsPlayback() {

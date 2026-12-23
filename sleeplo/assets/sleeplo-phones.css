@@ -19,6 +19,25 @@
   color: var(--muted);
   margin: 0;
 }
+.phones-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(228, 186, 130, 0.08);
+  border: 1px solid rgba(228, 186, 130, 0.24);
+  font-size: 12px;
+  color: #D9C4A4;
+}
+.phones-hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E4BA82;
+  box-shadow: 0 0 8px rgba(228, 186, 130, 0.8);
+}
 
 .phones-grid {
   display: grid;
@@ -147,40 +166,43 @@
 .sim-478 {
   font-size: 10.5px;
   font-weight: 600;
-  color: #E4BA82;
+  color: #F4DEC0;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #1C1A18;
-  border: 1px solid rgba(228, 186, 130, 0.32);
+  background: rgba(228, 186, 130, 0.14);
+  border: 1px solid rgba(228, 186, 130, 0.52);
   text-decoration: none;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
-.sim-478:hover { text-decoration: none; background: rgba(228, 186, 130, 0.16); }
+.sim-478:hover { text-decoration: none; background: rgba(228, 186, 130, 0.24); }
+.sim-478:active { transform: scale(0.96); }
 
-/* Segmented Sub-Tab Rail */
+/* Segmented Sub-Tab Rail (Non-interactive preview chrome — dimmed clearly) */
 .sim-subtabs {
   margin: 0 16px 10px;
   padding: 3px;
   border-radius: 999px;
-  background: #161517;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(22, 21, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;
   flex-shrink: 0;
+  pointer-events: none;
 }
 .sim-subtab {
   text-align: center;
   font-size: 11px;
   font-weight: 500;
-  color: #9A958E;
+  color: rgba(154, 149, 142, 0.28);
   padding: 6px 4px;
   border-radius: 999px;
 }
 .sim-subtab.active {
-  background: #282523;
-  color: #F4EFE7;
+  background: rgba(40, 37, 35, 0.72);
+  color: rgba(244, 239, 231, 0.72);
   font-weight: 600;
-  box-shadow: inset 0 0 0 1px rgba(228, 186, 130, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
 }
 
 /* Main Body inside Phone */
@@ -195,14 +217,15 @@
 }
 .sim-body::-webkit-scrollbar { display: none; }
 
-/* Bottom Tab Bar inside Phone */
+/* Bottom Tab Bar inside Phone (Non-interactive preview chrome — dimmed) */
 .sim-tabbar {
   flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0E0D0F;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: #0C0B0D;
   padding: 7px 10px 14px;
+  pointer-events: none;
 }
 .sim-tab {
   display: flex;
@@ -210,10 +233,10 @@
   align-items: center;
   gap: 3px;
   font-size: 9.5px;
-  color: rgba(160, 154, 146, 0.72);
+  color: rgba(160, 154, 146, 0.26);
 }
 .sim-tab.active {
-  color: #E4BA82;
+  color: rgba(228, 186, 130, 0.56);
   font-weight: 600;
 }
 .sim-tab svg { width: 16px; height: 16px; }
@@ -298,15 +321,21 @@
   line-height: 1.1;
 }
 .drift-sample-btn {
-  border: 1px solid rgba(244, 232, 212, 0.26);
-  background: rgba(20, 18, 17, 0.65);
-  color: #F4EFE7;
+  border: 1px solid rgba(228, 186, 130, 0.72);
+  background: rgba(228, 186, 130, 0.22);
+  color: #FAF0E2;
   font-size: 10px;
-  font-weight: 600;
-  padding: 4px 9px;
+  font-weight: 650;
+  padding: 4.5px 10px;
   border-radius: 999px;
   cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background 0.15s ease;
 }
+.drift-sample-btn:hover { background: rgba(228, 186, 130, 0.34); }
+.drift-sample-btn:active { transform: scale(0.95); }
 .drift-sample-btn.playing {
   background: #E4BA82;
   color: #140D06;
@@ -326,22 +355,27 @@
   flex-shrink: 0;
 }
 .drift-nav-btn {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.10);
-  color: #D9CBB8;
-  width: 24px;
-  height: 24px;
+  background: rgba(228, 186, 130, 0.14);
+  border: 1px solid rgba(228, 186, 130, 0.48);
+  color: #F4DEC0;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
+.drift-nav-btn:hover { background: rgba(228, 186, 130, 0.26); }
+.drift-nav-btn:active { transform: scale(0.92); }
 .drift-dots { display: flex; gap: 6px; align-items: center; }
 .drift-dot {
-  width: 6px; height: 6px; border-radius: 999px;
-  background: rgba(255,255,255,0.22);
+  width: 7px; height: 7px; border-radius: 999px;
+  background: rgba(228, 186, 130, 0.28);
+  cursor: pointer;
   transition: width 0.2s ease, background 0.2s ease;
 }
 .drift-dot.active { width: 18px; background: #E4BA82; }
@@ -374,8 +408,8 @@
   gap: 5px;
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 11.5px;
-  color: rgba(235, 222, 206, 0.78);
+  font-size: 11px;
+  color: rgba(235, 222, 206, 0.50);
   margin-bottom: 6px;
 }
 .paper-line:last-child { margin-bottom: 0; }
@@ -383,15 +417,17 @@
   font-family: -apple-system, sans-serif;
   font-style: normal;
   font-size: 10.5px;
-  font-weight: 600;
-  color: #F4EFE7;
-  background: rgba(0, 0, 0, 0.36);
-  border: 1px solid rgba(235, 215, 188, 0.28);
+  font-weight: 650;
+  color: #FAF0E2;
+  background: rgba(228, 186, 130, 0.16);
+  border: 1px solid rgba(228, 186, 130, 0.62);
   border-radius: 7px;
-  padding: 3px 8px;
+  padding: 3.5px 9px;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
-.paper-chip:hover { border-color: #E4BA82; color: #E4BA82; }
+.paper-chip:hover { background: rgba(228, 186, 130, 0.28); border-color: #E4BA82; color: #FFF8EC; }
+.paper-chip:active { transform: scale(0.96); }
 
 /* --- PHONE 2: STORIES SHELF --- */
 .stories-eyebrow {
@@ -469,18 +505,22 @@
   overflow: hidden;
 }
 .story-sample-btn {
-  border: none;
-  background: rgba(228, 186, 130, 0.14);
-  color: #E4BA82;
+  border: 1px solid rgba(228, 186, 130, 0.58);
+  background: rgba(228, 186, 130, 0.18);
+  color: #FAF0E2;
   font-size: 9.5px;
   font-weight: 650;
-  padding: 3.5px 9px;
+  padding: 3.5px 10px;
   border-radius: 999px;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
+.story-sample-btn:hover { background: rgba(228, 186, 130, 0.30); }
+.story-sample-btn:active { transform: scale(0.95); }
 .story-sample-btn.playing {
   background: #E4BA82;
   color: #140D06;
+  border-color: #E4BA82;
 }
 
 /* --- PHONE 3: SOUNDS MIXER --- */
@@ -497,18 +537,21 @@
   color: #E4BA82;
 }
 .sounds-audition-btn {
-  border: none;
-  background: rgba(228, 186, 130, 0.16);
-  color: #E4BA82;
+  border: 1px solid rgba(228, 186, 130, 0.58);
+  background: rgba(228, 186, 130, 0.18);
+  color: #FAF0E2;
   font-size: 10px;
   font-weight: 650;
   padding: 4px 10px;
   border-radius: 999px;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
+.sounds-audition-btn:hover { background: rgba(228, 186, 130, 0.30); }
 .sounds-audition-btn.playing {
   background: #E4BA82;
   color: #140D06;
+  border-color: #E4BA82;
 }
 .scene-strip {
   display: grid;
@@ -607,14 +650,27 @@
 .dur-pill.active { background: #E4BA82; color: #140D06; }
 
 /* --- IN-PHONE LIVE ACTIVE PLAYER OVERLAY (for Drift & Stories) --- */
+/* Hide underlying chrome completely when a player is open so iOS WebKit never bleeds layers through */
+.sim-screen.player-open > .sim-header,
+.sim-screen.player-open > .sim-subtabs,
+.sim-screen.player-open > .sim-body,
+.sim-screen.player-open > .sim-cta-wrap,
+.sim-screen.player-open > .sim-tabbar {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 .sim-player {
   position: absolute;
   top: 36px;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 30;
-  background-color: #0B0A0B;
+  z-index: 99;
+  isolation: isolate;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  background: #0B0A0B;
   background-image: radial-gradient(circle at 50% 32%, rgba(228, 186, 130, 0.16), #060607 68%);
   display: none;
   flex-direction: column;
