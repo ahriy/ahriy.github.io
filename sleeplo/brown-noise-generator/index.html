@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Online Deep Brown Noise &amp; Rain Sleep Sound Mixer — Sleeplo</title>
+  <meta name="description" content="Free real-time Web Audio brown noise generator and sleep sound mixer. Blend Deep Brown Noise, Soft Rain, Bedroom Fan, and Warm Pink Noise with a smooth fade-out sleep timer.">
+  <meta name="apple-itunes-app" content="app-id=6842846057">
+  <link rel="canonical" href="https://ahriy.github.io/sleeplo/brown-noise-generator/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <meta property="og:title" content="Free Online Deep Brown Noise &amp; Rain Sound Mixer — Sleeplo">
+  <meta property="og:description" content="Blend Deep Brown Noise, Soft Rain, Bedroom Fan, and Pink Noise directly in your browser with zero ads or downloads.">
+  <meta property="og:url" content="https://ahriy.github.io/sleeplo/brown-noise-generator/">
+  <meta property="og:image" content="https://ahriy.github.io/sleeplo/assets/og_sleeplo.jpg">
+  <link rel="stylesheet" href="../assets/sleeplo.css">
+  <style>
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .preset-btn {
+      padding: 8px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      background: rgba(255,255,255,0.055); border: 1px solid var(--border); color: var(--text-soft);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: rgba(228,186,130,0.15); border-color: var(--border-amber); color: var(--amber);
+    }
+    .mixer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .channel-card {
+      background: #100F12; border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .channel-card.lit { border-color: var(--border-amber); background: rgba(228,186,130,0.06); }
+    .channel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .channel-name { font-weight: 600; font-size: 15px; color: var(--text); }
+    .channel-pct { font-size: 12.5px; color: var(--amber); font-variant-numeric: tabular-nums; }
+    .channel-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    input[type="range"].sleeplo-slider {
+      width: 100%; accent-color: #E4BA82; cursor: pointer;
+    }
+    .mixer-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .timer-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .timer-pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .timer-pill.active { background: var(--amber); color: #140D06; border-color: var(--amber); }
+    .countdown-readout { font-size: 13.5px; color: var(--amber); font-variant-numeric: tabular-nums; min-width: 78px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sleeplo Online Deep Brown Noise & Sleep Sound Mixer",
+    "url": "https://ahriy.github.io/sleeplo/brown-noise-generator/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free real-time Web Audio brown noise generator and multi-track sleep soundscape mixer featuring Deep Brown Noise, Soft Rain, Bedroom Fan, and Warm Pink Noise."
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap-narrow">
+    <nav class="site-nav">
+      <a class="brand" href="../"><img src="../icon.png" alt="Sleeplo icon">Sleeplo</a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <a href="../4-7-8-breathing-timer/">4-7-8 Breathing</a>
+        <a class="active" href="./">Brown Noise Mixer</a>
+        <a href="../power-nap-guide/">Power Nap</a>
+        <a href="../quiet-racing-mind-sleep/">2 AM Guide</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">Get iPhone App</a>
+      </div>
+    </nav>
+
+    <section class="hero-left">
+      <div class="eyebrow">Free Web Audio DSP · Zero Ads</div>
+      <h1>Deep Brown Noise &amp; <em>Sleep Sound Mixer</em></h1>
+      <p class="lead">
+        Synthesize continuous, seamless Deep Brown Noise, Soft Rain, Bedroom Fan, and Warm Pink Noise directly in your browser—no looping seams, no account, and a gentle fade-out sleep timer.
+      </p>
+    </section>
+
+    <section class="tool-panel" aria-label="Interactive brown noise and sleep sound mixer">
+      <div class="preset-row">
+        <button class="preset-btn active" data-preset="brown">Deep Brown</button>
+        <button class="preset-btn" data-preset="rainy">Rain + Brown</button>
+        <button class="preset-btn" data-preset="fan">Quiet Bedroom Fan</button>
+        <button class="preset-btn" data-preset="pink">Warm Pink Blanket</button>
+      </div>
+
+      <div class="mixer-grid">
+        <div class="channel-card lit" id="card-brown">
+          <div class="channel-head"><span class="channel-name">Deep Brown Noise</span><span class="channel-pct" id="pct-brown">75%</span></div>
+          <div class="channel-sub">Warm low-frequency rumble (6 dB/octave roll-off)</div>
+          <input class="sleeplo-slider" type="range" min="0" max="100" value="75" data-ch="brown" aria-label="Deep Brown Noise level">
+        </div>
+        <div class="channel-card" id="card-rain">
+          <div class="channel-head"><span class="channel-name">Soft Rain</span><span class="channel-pct" id="pct-rain">0%</span></div>
+          <div class="channel-sub">Filtered steady night shower texture</div>
+          <input class="sleeplo-slider" type="range" min="0" max="100" value="0" data-ch="rain" aria-label="Soft Rain level">
+        </div>
+        <div class="channel-card" id="card-fan">
+          <div class="channel-head"><span class="channel-name">Bedroom Fan</span><span class="channel-pct" id="pct-fan">0%</span></div>
+          <div class="channel-sub">Smooth air hum with subtle low-mid resonance</div>
+          <input class="sleeplo-slider" type="range" min="0" max="100" value="0" data-ch="fan" aria-label="Bedroom Fan level">
+        </div>
+        <div class="channel-card" id="card-pink">
+          <div class="channel-head"><span class="channel-name">Warm Pink Noise</span><span class="channel-pct" id="pct-pink">0%</span></div>
+          <div class="channel-sub">Balanced 1/f noise that softens sudden room sounds</div>
+          <input class="sleeplo-slider" type="range" min="0" max="100" value="0" data-ch="pink" aria-label="Warm Pink Noise level">
+        </div>
+      </div>
+
+      <div class="mixer-footer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn-primary" id="playBtn">Play Soundscape</button>
+          <span class="countdown-readout" id="timerDisplay">Ready</span>
+        </div>
+        <div class="timer-group" aria-label="Sleep timer duration">
+          <button class="timer-pill" data-min="15">15m</button>
+          <button class="timer-pill active" data-min="30">30m</button>
+          <button class="timer-pill" data-min="60">60m</button>
+          <button class="timer-pill" data-min="0">∞</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="prose">
+      <h2>Brown Noise vs. Pink Noise vs. White Noise for Sleep</h2>
+      <p>
+        Not all sleep noise feels the same at 2 AM. Choosing the right frequency profile makes a dramatic difference in how relaxing a sound feels through headphones or a bedside speaker:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Color</th><th>Acoustic Profile</th><th>Best Used For</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Deep Brown Noise</strong></td><td>Strongest bass &amp; low-mids; harsh treble rolled off (6 dB/octave)</td><td>Quieting a busy, racing mind without sharp high-frequency hiss; feels like a distant waterfall or warm cabin hum</td></tr>
+            <tr><td><strong>Warm Pink Noise</strong></td><td>Equal energy per octave (3 dB/octave roll-off)</td><td>Masking sudden hallway footsteps, street traffic, or partner movement with a natural rain-like fullness</td></tr>
+            <tr><td><strong>Soft White Noise</strong></td><td>Equal energy across all frequencies</td><td>Blocking sharp, high-pitched distractions; best blended gently at low volume rather than solo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Want 15 Real-Time Stereo Layers &amp; Locked-Screen Playback?</h2>
+      <p>
+        Web browsers suspend audio when iOS locks the screen to save power. <strong>Sleeplo for iPhone</strong> runs our native stereo DSP sound engine directly on your phone—adding <strong>Fireplace, Night Ocean, Soft Thunder, Forest Stream, Pine Wind, Night Train, Night Crickets, Green Noise, Night Flight, and Warm Cabin</strong>, plus true-black OLED dimming, Lock Screen Live Activities, and Mix with Other Audio.
+      </p>
+      <p>
+        Want to slow your heart rate before starting your soundscape? Try our <a href="../4-7-8-breathing-timer/">free 4-7-8 Sleep Breathing Timer</a> first.
+      </p>
+    </article>
+
+    <div class="app-banner">
+      <div class="app-banner-copy">
+        <h3>Play all night with your iPhone screen locked</h3>
+        <p>Soft Rain, Deep Brown Noise, and Bedroom Fan are free at any duration in Sleeplo for iPhone—upgrade anytime to mix all 15 stereo layers.</p>
+      </div>
+      <a class="btn-primary" href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">Download Sleeplo on iPhone</a>
+    </div>
+
+    <div class="notice">
+      <strong>Wellness Notice:</strong> Keep playback at a comfortable, modest volume—especially when using earbuds overnight. Sleeplo is a relaxation tool and not a medical device.
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h4>Sleeplo</h4>
+        <a href="../">Overview</a>
+        <a href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a href="../sleeplo-vs-sleep-apps/">Sleeplo vs. Sleep Apps</a>
+      </div>
+      <div class="footer-col">
+        <h4>Free Online Tools</h4>
+        <a href="./">Brown Noise &amp; Rain Mixer</a>
+        <a href="../4-7-8-breathing-timer/">4-7-8 Breathing Timer</a>
+        <a href="../power-nap-guide/">Power Nap Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sleep Guides</h4>
+        <a href="../quiet-racing-mind-sleep/">Quiet a Racing Mind at 2 AM</a>
+        <a href="../power-nap-guide/">Optimal Power Nap Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Support</h4>
+        <a href="../support/">Support &amp; FAQ</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        brown: { brown: 75, rain: 0, fan: 0, pink: 0 },
+        rainy: { brown: 55, rain: 65, fan: 0, pink: 0 },
+        fan:   { brown: 25, rain: 0, fan: 75, pink: 0 },
+        pink:  { brown: 30, rain: 0, fan: 0, pink: 70 }
+      };
+
+      let levels = { ...PRESETS.brown };
+      let playing = false;
+      let timerMinutes = 30;
+      let endAt = 0;
+      let tickId = null;
+      let ctx = null;
+      let masterGain = null;
+      let chGains = {};
+
+      const playBtn = document.getElementById("playBtn");
+      const timerDisplay = document.getElementById("timerDisplay");
+
+      function makeStereoBuffer(ctx, secs, genFn) {
+        const len = Math.floor(ctx.sampleRate * secs);
+        const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          genFn(data, len);
+          // Crossfade tail into head for seamless zero-click looping
+          const fade = Math.min(4096, Math.floor(len * 0.05));
+          for (let i = 0; i < fade; i++) {
+            const t = i / fade;
+            data[i] = data[i] * t + data[len - fade + i] * (1 - t);
+          }
+        }
+        return buf;
+      }
+
+      function initAudio() {
+        if (ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(ctx.destination);
+
+        // 1. Deep Brown Noise (leaky integrator + warm lowpass)
+        const brownBuf = makeStereoBuffer(ctx, 6, (d, n) => {
+          let last = 0;
+          for (let i = 0; i < n; i++) {
+            last = (last + 0.022 * (Math.random() * 2 - 1)) / 1.022;
+            d[i] = Math.max(-1, Math.min(1, last * 3.4));
+          }
+        });
+        const brownSrc = ctx.createBufferSource(); brownSrc.buffer = brownBuf; brownSrc.loop = true;
+        const brownLP = ctx.createBiquadFilter(); brownLP.type = "lowpass"; brownLP.frequency.value = 340;
+        const brownG = ctx.createGain(); brownG.gain.value = 0;
+        brownSrc.connect(brownLP).connect(brownG).connect(masterGain); brownSrc.start();
+        chGains.brown = brownG;
+
+        // 2. Soft Rain (Paul Kellet pink + gentle bandpass/highshelf rain shimmer)
+        const rainBuf = makeStereoBuffer(ctx, 6, (d, n) => {
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+          for (let i = 0; i < n; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+            b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+            b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+            const droplet = (Math.random() < 0.0018) ? (Math.random() * 0.45) : 0;
+            d[i] = Math.max(-1, Math.min(1, (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.055 + droplet*0.25));
+            b6 = w*0.115926;
+          }
+        });
+        const rainSrc = ctx.createBufferSource(); rainSrc.buffer = rainBuf; rainSrc.loop = true;
+        const rainHP = ctx.createBiquadFilter(); rainHP.type = "highpass"; rainHP.frequency.value = 420;
+        const rainLP = ctx.createBiquadFilter(); rainLP.type = "lowpass"; rainLP.frequency.value = 4200;
+        const rainG = ctx.createGain(); rainG.gain.value = 0;
+        rainSrc.connect(rainHP).connect(rainLP).connect(rainG).connect(masterGain); rainSrc.start();
+        chGains.rain = rainG;
+
+        // 3. Bedroom Fan (resonant low-mid bandpass + subtle air flow)
+        const fanBuf = makeStereoBuffer(ctx, 5, (d, n) => {
+          let last = 0;
+          for (let i = 0; i < n; i++) {
+            const w = Math.random() * 2 - 1;
+            last = 0.92 * last + 0.08 * w;
+            const blade = Math.sin((2 * Math.PI * 112 * i) / ctx.sampleRate) * 0.035;
+            d[i] = Math.max(-1, Math.min(1, last * 2.1 + blade));
+          }
+        });
+        const fanSrc = ctx.createBufferSource(); fanSrc.buffer = fanBuf; fanSrc.loop = true;
+        const fanBP = ctx.createBiquadFilter(); fanBP.type = "lowpass"; fanBP.frequency.value = 680;
+        const fanG = ctx.createGain(); fanG.gain.value = 0;
+        fanSrc.connect(fanBP).connect(fanG).connect(masterGain); fanSrc.start();
+        chGains.fan = fanG;
+
+        // 4. Warm Pink Noise (1/f)
+        const pinkBuf = makeStereoBuffer(ctx, 6, (d, n) => {
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+          for (let i = 0; i < n; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+            b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+            b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+            d[i] = Math.max(-1, Math.min(1, (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.052));
+            b6 = w*0.115926;
+          }
+        });
+        const pinkSrc = ctx.createBufferSource(); pinkSrc.buffer = pinkBuf; pinkSrc.loop = true;
+        const pinkLP = ctx.createBiquadFilter(); pinkLP.type = "lowpass"; pinkLP.frequency.value = 1800;
+        const pinkG = ctx.createGain(); pinkG.gain.value = 0;
+        pinkSrc.connect(pinkLP).connect(pinkG).connect(masterGain); pinkSrc.start();
+        chGains.pink = pinkG;
+      }
+
+      function syncGains() {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const scales = { brown: 0.42, rain: 0.36, fan: 0.34, pink: 0.30 };
+        for (const k of Object.keys(levels)) {
+          if (chGains[k]) {
+            chGains[k].gain.setTargetAtTime((levels[k] / 100) * scales[k], now, 0.12);
+          }
+        }
+      }
+
+      function syncUI() {
+        for (const k of Object.keys(levels)) {
+          const val = levels[k];
+          document.getElementById(`pct-${k}`).textContent = `${val}%`;
+          document.getElementById(`card-${k}`).classList.toggle("lit", val > 0);
+          const sl = document.querySelector(`input[data-ch="${k}"]`);
+          if (sl) sl.value = String(val);
+        }
+      }
+
+      function startPlayback() {
+        initAudio();
+        if (ctx.state === "suspended") ctx.resume();
+        syncGains();
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setTargetAtTime(0.85, ctx.currentTime, 0.5);
+        playing = true;
+        playBtn.textContent = "Pause";
+        if (timerMinutes > 0) {
+          endAt = Date.now() + timerMinutes * 60 * 1000;
+          clearInterval(tickId);
+          tickId = setInterval(updateTimer, 500);
+          updateTimer();
+        } else {
+          timerDisplay.textContent = "Playing ∞";
+        }
+      }
+
+      function stopPlayback(msg) {
+        playing = false;
+        clearInterval(tickId);
+        playBtn.textContent = "Play Soundscape";
+        timerDisplay.textContent = msg || "Paused";
+        if (masterGain && ctx) {
+          masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4);
+        }
+      }
+
+      function updateTimer() {
+        if (!playing || timerMinutes === 0) return;
+        const remSec = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+        const m = Math.floor(remSec / 60), s = remSec % 60;
+        timerDisplay.textContent = `${m}:${String(s).padStart(2, "0")}`;
+        if (remSec <= 15 && remSec > 0 && masterGain && ctx) {
+          masterGain.gain.setTargetAtTime(0.85 * (remSec / 15), ctx.currentTime, 0.4);
+        }
+        if (remSec <= 0) {
+          stopPlayback("Faded out");
+        }
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (playing) stopPlayback("Paused"); else startPlayback();
+      });
+
+      document.querySelectorAll(".sleeplo-slider").forEach((sl) => {
+        sl.addEventListener("input", () => {
+          levels[sl.dataset.ch] = Number(sl.value);
+          syncUI();
+          syncGains();
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          levels = { ...PRESETS[btn.dataset.preset] };
+          syncUI();
+          if (playing) syncGains();
+        });
+      });
+
+      document.querySelectorAll(".timer-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".timer-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          timerMinutes = Number(btn.dataset.min);
+          if (playing) {
+            if (timerMinutes > 0) {
+              endAt = Date.now() + timerMinutes * 60 * 1000;
+              clearInterval(tickId);
+              tickId = setInterval(updateTimer, 500);
+              updateTimer();
+            } else {
+              clearInterval(tickId);
+              timerDisplay.textContent = "Playing ∞";
+            }
+          }
+        });
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

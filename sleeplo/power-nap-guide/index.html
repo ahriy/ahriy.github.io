@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Nap Length Guide &amp; Wake-Time Calculator (15–30 Min) — Sleeplo</title>
+  <meta name="description" content="How long should a power nap be without grogginess? Use our live wake-time calculator for 15, 20, 25, and 30-minute naps and learn how gentle dawn chimes ease sleep inertia.">
+  <meta name="apple-itunes-app" content="app-id=6842846057">
+  <link rel="canonical" href="https://ahriy.github.io/sleeplo/power-nap-guide/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <meta property="og:title" content="Power Nap Guide &amp; Wake-Time Calculator — Sleeplo">
+  <meta property="og:description" content="Find your ideal 20-minute power nap wake time without afternoon grogginess.">
+  <meta property="og:url" content="https://ahriy.github.io/sleeplo/power-nap-guide/">
+  <meta property="og:image" content="https://ahriy.github.io/sleeplo/assets/og_sleeplo.jpg">
+  <link rel="stylesheet" href="../assets/sleeplo.css">
+  <style>
+    .wake-hero {
+      text-align: center;
+      padding: 20px 10px 26px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .wake-time {
+      font-family: "New York", Georgia, serif;
+      font-size: clamp(44px, 8vw, 68px);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      margin: 8px 0;
+    }
+    .wake-sub { font-size: 14px; color: var(--muted); }
+    .nap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .nap-btn {
+      text-align: left; padding: 16px; border-radius: 18px;
+      background: #100F12; border: 1px solid var(--border); color: var(--text); cursor: pointer;
+    }
+    .nap-btn.active { border-color: var(--border-amber); background: rgba(228,186,130,0.10); }
+    .nap-min { font-size: 20px; font-weight: 650; color: var(--amber); margin-bottom: 4px; }
+    .nap-label { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap-narrow">
+    <nav class="site-nav">
+      <a class="brand" href="../"><img src="../icon.png" alt="Sleeplo icon">Sleeplo</a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <a href="../4-7-8-breathing-timer/">4-7-8 Breathing</a>
+        <a href="../brown-noise-generator/">Brown Noise Mixer</a>
+        <a class="active" href="./">Power Nap</a>
+        <a href="../quiet-racing-mind-sleep/">2 AM Guide</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">Get iPhone App</a>
+      </div>
+    </nav>
+
+    <section class="hero-left">
+      <div class="eyebrow">Afternoon Rest · Zero Grogginess</div>
+      <h1>Power Nap Length &amp; <em>Wake-Time Calculator</em></h1>
+      <p class="lead">
+        A great afternoon nap restores focus without dropping you into heavy slow-wave sleep inertia. Pick a duration below to see your exact wake time right now.
+      </p>
+    </section>
+
+    <section class="tool-panel" aria-label="Power nap wake-time calculator">
+      <div class="wake-hero">
+        <div class="eyebrow" style="margin-bottom:6px;">Estimated Gentle Wake Time</div>
+        <div class="wake-time" id="wakeTime">--:--</div>
+        <div class="wake-sub" id="wakeSub">If you rest right now for a 20-minute Sweet Spot Power Nap</div>
+      </div>
+      <div class="nap-grid">
+        <button class="nap-btn" data-min="15"><div class="nap-min">15 min</div><div class="nap-label">Quick Refresh</div></button>
+        <button class="nap-btn active" data-min="20"><div class="nap-min">20 min · Sweet Spot</div><div class="nap-label">Power Nap</div></button>
+        <button class="nap-btn" data-min="25"><div class="nap-min">25 min</div><div class="nap-label">Deep Rest (incl. wind-down)</div></button>
+        <button class="nap-btn" data-min="30"><div class="nap-min">30 min</div><div class="nap-label">Full Recharge</div></button>
+      </div>
+    </section>
+
+    <article class="prose">
+      <h2>Why 20 Minutes Is the Power Nap Sweet Spot</h2>
+      <p>
+        During the first 15 to 20 minutes of light sleep (Stage N1 and early N2), your brain clears adenosine build-up and refreshes alertness—<strong>before</strong> entering deep slow-wave sleep (Stage N3), which typically begins around 30+ minutes and causes that heavy, disoriented "nap hangover" known as sleep inertia.
+      </p>
+      <ul>
+        <li><strong>15 minutes (Quick Refresh):</strong> Ideal between back-to-back meetings when you just need mental reset.</li>
+        <li><strong>20 minutes (Sweet Spot Power Nap):</strong> The classic balance of alertness lift and easy wake-up. Included free inside Sleeplo for iPhone.</li>
+        <li><strong>25–30 minutes (With Wind-Down Buffer):</strong> Helpful if it normally takes you 5–10 minutes to fall asleep—pair it with 3 cycles of <a href="../4-7-8-breathing-timer/">4-7-8 breathing</a> to settle faster.</li>
+      </ul>
+
+      <h2>Why a Gradual Dawn Chime Beats a Phone Alarm</h2>
+      <p>
+        Standard phone alarms jolt your sympathetic nervous system awake with a sudden spike in cortisol. In <strong>Sleeplo for iPhone</strong>, Power Nap gently fades out your background rain or brown noise first, then plays a gradual 25-second warm dawn chime so you surface calmly.
+      </p>
+    </article>
+
+    <div class="app-banner">
+      <div class="app-banner-copy">
+        <h3>Try the 20-Minute Power Nap free in Sleeplo</h3>
+        <p>Includes optional 3-cycle 4-7-8 breath lead-in, soft rain or brown noise backdrop, Lock Screen countdown, and a gradual 25-second dawn wake chime.</p>
+      </div>
+      <a class="btn-primary" href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">Download Sleeplo for iPhone</a>
+    </div>
+
+    <div class="notice">
+      <strong>Wellness Notice:</strong> Daytime napping is a general rest habit. If you experience chronic daytime sleepiness, please consult a qualified healthcare professional.
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h4>Sleeplo</h4>
+        <a href="../">Overview</a>
+        <a href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a href="../sleeplo-vs-sleep-apps/">Sleeplo vs. Sleep Apps</a>
+      </div>
+      <div class="footer-col">
+        <h4>Free Online Tools</h4>
+        <a href="../brown-noise-generator/">Brown Noise &amp; Rain Mixer</a>
+        <a href="../4-7-8-breathing-timer/">4-7-8 Breathing Timer</a>
+        <a href="./">Power Nap Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sleep Guides</h4>
+        <a href="../quiet-racing-mind-sleep/">Quiet a Racing Mind at 2 AM</a>
+        <a href="./">Optimal Power Nap Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Support</h4>
+        <a href="../support/">Support &amp; FAQ</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let mins = 20;
+      const wakeEl = document.getElementById("wakeTime");
+      const subEl = document.getElementById("wakeSub");
+      const LABELS = {
+        15: "15-minute Quick Refresh",
+        20: "20-minute Sweet Spot Power Nap",
+        25: "25-minute Deep Rest",
+        30: "30-minute Full Recharge"
+      };
+      function update() {
+        const d = new Date(Date.now() + mins * 60000);
+        wakeEl.textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        subEl.textContent = `If you rest right now for a ${LABELS[mins]}`;
+      }
+      document.querySelectorAll(".nap-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".nap-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          mins = Number(b.dataset.min);
+          update();
+        });
+      });
+      update();
+      setInterval(update, 15000);
+    })();
+  </script>
+</body>
+</html>

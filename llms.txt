@@ -17,11 +17,11 @@
 
 ## Sleeplo (formerly QuietShuffle) — Sleep Sounds, 4-7-8 Breathing, Power Nap & Gentle Voices for iPhone
 - **Overview**: True-black OLED sleep sanctuary for iPhone featuring a 15-layer real-time stereo night soundscape mixer, 4-7-8 and Box sleep breathing, timed Power Nap with gradual dawn wake chime, Bedtime Stories, Sleep Yoga Nidra, and Mind Drift (cognitive shuffling). No account required, no sleep-score anxiety; generous free starter tier across every mode plus optional Monthly, Annual (7-day trial), or Lifetime Sleeplo Plus unlock.
-- **Home**: https://ahriy.github.io/quietshuffle-site/
+- **Home**: https://ahriy.github.io/sleeplo/
 - **App Store**: https://apps.apple.com/app/id6842846057
-- **Free Online Brown Noise & Rain Mixer**: https://ahriy.github.io/quietshuffle-site/brown-noise-generator/
-- **Free Online 4-7-8 Breathing Timer**: https://ahriy.github.io/quietshuffle-site/4-7-8-breathing-timer/
-- **Power Nap Guide & Calculator**: https://ahriy.github.io/quietshuffle-site/power-nap-guide/
-- **Quiet a Racing Mind at 2 AM Guide**: https://ahriy.github.io/quietshuffle-site/quiet-racing-mind-sleep/
-- **Sleeplo vs. Sleep Apps**: https://ahriy.github.io/quietshuffle-site/sleeplo-vs-sleep-apps/
-- **Full AI Summary**: https://ahriy.github.io/quietshuffle-site/llms.txt
+- **Free Online Brown Noise & Rain Mixer**: https://ahriy.github.io/sleeplo/brown-noise-generator/
+- **Free Online 4-7-8 Breathing Timer**: https://ahriy.github.io/sleeplo/4-7-8-breathing-timer/
+- **Power Nap Guide & Calculator**: https://ahriy.github.io/sleeplo/power-nap-guide/
+- **Quiet a Racing Mind at 2 AM Guide**: https://ahriy.github.io/sleeplo/quiet-racing-mind-sleep/
+- **Sleeplo vs. Sleep Apps**: https://ahriy.github.io/sleeplo/sleeplo-vs-sleep-apps/
+- **Full AI Summary**: https://ahriy.github.io/sleeplo/llms.txt

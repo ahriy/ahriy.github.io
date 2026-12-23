@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Online 4-7-8 Sleep Breathing Timer (OLED Dark Mode) — Sleeplo</title>
+  <meta name="description" content="Free low-glare 4-7-8 breathing timer, Box 4-4-4-4, and Calm 4-6 pacing right in your browser. Optional soft phase chimes, brown noise backdrop, and Tap-to-Dim dark mode.">
+  <meta name="apple-itunes-app" content="app-id=6842846057">
+  <link rel="canonical" href="https://ahriy.github.io/sleeplo/4-7-8-breathing-timer/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <meta property="og:title" content="Free Online 4-7-8 Sleep Breathing Timer — Sleeplo">
+  <meta property="og:description" content="Calm, true-black OLED 4-7-8 breathing timer with optional audio cues and gentle brown noise backdrop.">
+  <meta property="og:url" content="https://ahriy.github.io/sleeplo/4-7-8-breathing-timer/">
+  <meta property="og:image" content="https://ahriy.github.io/sleeplo/assets/og_sleeplo.jpg">
+  <link rel="stylesheet" href="../assets/sleeplo.css">
+  <style>
+    .mode-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .mode-pill {
+      padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mode-pill.active {
+      background: rgba(228,186,130,0.16); border-color: var(--border-amber); color: var(--amber);
+    }
+    .orb-stage {
+      position: relative;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .orb-halo {
+      position: absolute;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(228,186,130,0.22) 0%, rgba(228,186,130,0.04) 58%, transparent 72%);
+      transform: scale(0.76);
+      transition: transform 0.35s linear, opacity 0.4s ease;
+    }
+    .orb-ring {
+      position: relative;
+      width: 210px; height: 210px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(228,186,130,0.48);
+      background: radial-gradient(circle, rgba(228,186,130,0.09), rgba(10,9,10,0.92));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(228,186,130,0.12), inset 0 0 24px rgba(228,186,130,0.08);
+      transform: scale(0.78);
+      transition: transform 0.35s linear;
+    }
+    .phase-label {
+      font-family: "New York", Georgia, serif;
+      font-size: 28px;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+    .phase-count {
+      font-size: 46px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-top: 4px;
+      line-height: 1;
+    }
+    .phase-cue {
+      text-align: center;
+      font-family: "New York", Georgia, serif;
+      font-size: 20px;
+      color: var(--text-soft);
+      min-height: 30px;
+      margin-bottom: 12px;
+    }
+    .cycle-status {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .tool-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 15px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text-soft); font-size: 13px; cursor: pointer;
+    }
+    .toggle-chip.on { border-color: var(--border-amber); color: var(--amber); background: rgba(228,186,130,0.12); }
+    body.dimmed .site-nav, body.dimmed .hero-left, body.dimmed .prose, body.dimmed .app-banner, body.dimmed .notice, body.dimmed .site-footer, body.dimmed .footer-bottom {
+      opacity: 0.08; transition: opacity 0.4s ease;
+    }
+    body.dimmed .tool-panel { border-color: rgba(228,186,130,0.18); background: #000; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sleeplo Online 4-7-8 Sleep Breathing Timer",
+    "url": "https://ahriy.github.io/sleeplo/4-7-8-breathing-timer/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free true-black OLED 4-7-8 breathing timer with Box 4-4-4-4 and Calm 4-6 modes, soft audio phase cues, and optional brown noise backdrop."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Practice 4-7-8 Sleep Breathing Before Bed",
+    "step": [
+      { "@type": "HowToStep", "name": "Exhale completely", "text": "Relax your jaw and shoulders, rest your tongue behind your upper front teeth, and let out a gentle exhale." },
+      { "@type": "HowToStep", "name": "Inhale for 4 seconds", "text": "Breathe in quietly through your nose for a steady 4-second count as the ring expands." },
+      { "@type": "HowToStep", "name": "Hold for 7 seconds", "text": "Pause comfortably for 7 seconds without straining your throat or chest." },
+      { "@type": "HowToStep", "name": "Exhale slowly for 8 seconds", "text": "Release a long, soft breath for 8 seconds. Repeat for 4 to 6 calm cycles." }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap-narrow">
+    <nav class="site-nav">
+      <a class="brand" href="../"><img src="../icon.png" alt="Sleeplo icon">Sleeplo</a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <a class="active" href="./">4-7-8 Breathing</a>
+        <a href="../brown-noise-generator/">Brown Noise Mixer</a>
+        <a href="../power-nap-guide/">Power Nap</a>
+        <a href="../quiet-racing-mind-sleep/">2 AM Guide</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">Get iPhone App</a>
+      </div>
+    </nav>
+
+    <section class="hero-left">
+      <div class="eyebrow">Free Browser Tool · Zero Sign-Up</div>
+      <h1>4-7-8 Sleep <em>Breathing Timer</em></h1>
+      <p class="lead">
+        Slow a racing pulse in two minutes with a glare-free dark OLED breathing halo. Switch between 4-7-8 Sleep Breath, Box 4-4-4-4, and Calm 4-6 pacing, with optional soft chimes and warm brown noise.
+      </p>
+    </section>
+
+    <section class="tool-panel" aria-label="Interactive 4-7-8 breathing timer">
+      <div class="mode-pills" role="tablist">
+        <button class="mode-pill active" data-mode="478">4-7-8 Sleep Breath</button>
+        <button class="mode-pill" data-mode="box">Box 4-4-4-4</button>
+        <button class="mode-pill" data-mode="46">Calm 4-6</button>
+      </div>
+
+      <div class="orb-stage" id="orbStage" title="Tap to toggle Dim Mode">
+        <div class="orb-halo" id="orbHalo"></div>
+        <div class="orb-ring" id="orbRing">
+          <div class="phase-label" id="phaseLabel">Ready</div>
+          <div class="phase-count" id="phaseCount">4</div>
+        </div>
+      </div>
+
+      <div class="phase-cue" id="phaseCue">Settle your shoulders, then tap Start</div>
+      <div class="cycle-status" id="cycleStatus">Cycle 1 of 6 · ~1 min 54 sec · Tap ring to dim page</div>
+
+      <div class="tool-controls">
+        <button class="btn-primary" id="startBtn">Start Breathing</button>
+        <button class="btn-secondary" id="resetBtn">Reset</button>
+        <button class="toggle-chip on" id="chimeToggle">Soft Chime: On</button>
+        <button class="toggle-chip" id="noiseToggle">Brown Noise: Off</button>
+        <button class="toggle-chip" id="dimToggle">Dim Page</button>
+      </div>
+    </section>
+
+    <article class="prose">
+      <h2>Why 4-7-8 Breathing Helps You Unwind</h2>
+      <p>
+        When your mind is still racing at bedtime, your nervous system often stays slightly elevated in alertness mode. Making your <strong>exhale twice as long as your inhale</strong> (4 seconds in, 7 seconds hold, 8 seconds slow release) gives your body a steady, predictable rhythm that encourages relaxation without forcing sleep.
+      </p>
+      <ul>
+        <li><strong>Start with 4 to 6 cycles:</strong> That takes roughly 76 to 114 seconds—long enough to feel your jaw and chest soften, short enough never to feel like a chore.</li>
+        <li><strong>If 7-second holds feel tight:</strong> Switch to <strong>Calm 4-6</strong> above. A smooth 4-second inhale and 6-second exhale delivers gentle parasympathetic pacing with zero breath-holding strain.</li>
+        <li><strong>Transition into quiet sound:</strong> Once your pulse slows, pair your breathing with our <a href="../brown-noise-generator/">Deep Brown Noise &amp; Rain Mixer</a> so sudden silence does not pull your attention back into planning tomorrow.</li>
+      </ul>
+
+      <h2>Browser Tool vs. Sleeplo on iPhone</h2>
+      <p>
+        Mobile browsers pause audio when you lock your phone screen. In <strong>Sleeplo for iPhone</strong>, 4-7-8 Sleep Breathing is included free and flows automatically into soft rain or brown noise with your screen completely locked—plus Tap-to-Dim true-black OLED blackout and Lock Screen Live Activities.
+      </p>
+    </article>
+
+    <div class="app-banner">
+      <div class="app-banner-copy">
+        <h3>Drift straight from 4-7-8 breath into locked-screen rain</h3>
+        <p>Sleeplo for iPhone keeps playing after your screen locks, adds gentle bedtime voices, 15 stereo soundscapes, and Power Nap wake chimes.</p>
+      </div>
+      <a class="btn-primary" href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">Download Sleeplo Free</a>
+    </div>
+
+    <div class="notice">
+      <strong>Wellness Notice:</strong> Breathing timers are intended for everyday relaxation. Stop if you ever feel lightheaded, and consult a healthcare professional for medical or breathing concerns.
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h4>Sleeplo</h4>
+        <a href="../">Overview</a>
+        <a href="https://apps.apple.com/app/id6842846057" target="_blank" rel="noopener">App Store (iOS)</a>
+        <a href="../sleeplo-vs-sleep-apps/">Sleeplo vs. Sleep Apps</a>
+      </div>
+      <div class="footer-col">
+        <h4>Free Online Tools</h4>
+        <a href="../brown-noise-generator/">Brown Noise &amp; Rain Mixer</a>
+        <a href="./">4-7-8 Breathing Timer</a>
+        <a href="../power-nap-guide/">Power Nap Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sleep Guides</h4>
+        <a href="../quiet-racing-mind-sleep/">Quiet a Racing Mind at 2 AM</a>
+        <a href="../power-nap-guide/">Optimal Power Nap Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Support</h4>
+        <a href="../support/">Support &amp; FAQ</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const PATTERNS = {
+        "478": {
+          name: "4-7-8 Sleep Breath",
+          cycles: 6,
+          phases: [
+            { label: "Inhale", sec: 4, cue: "Breathe in softly through your nose", scale: 1.08, freq: 396 },
+            { label: "Hold", sec: 7, cue: "Rest gently — keep your jaw soft", scale: 1.08, freq: 440 },
+            { label: "Exhale", sec: 8, cue: "Let a long, slow breath melt out", scale: 0.74, freq: 330 }
+          ]
+        },
+        "box": {
+          name: "Box 4-4-4-4",
+          cycles: 6,
+          phases: [
+            { label: "Inhale", sec: 4, cue: "Steady inhale through your nose", scale: 1.08, freq: 396 },
+            { label: "Hold", sec: 4, cue: "Pause calmly at the top", scale: 1.08, freq: 440 },
+            { label: "Exhale", sec: 4, cue: "Slow, even exhale", scale: 0.74, freq: 330 },
+            { label: "Hold", sec: 4, cue: "Soft stillness before the next breath", scale: 0.74, freq: 294 }
+          ]
+        },
+        "46": {
+          name: "Calm 4-6",
+          cycles: 8,
+          phases: [
+            { label: "Inhale", sec: 4, cue: "Gentle inhale, letting your belly rise", scale: 1.06, freq: 396 },
+            { label: "Exhale", sec: 6, cue: "Unrushed exhale — drop your shoulders", scale: 0.74, freq: 330 }
+          ]
+        }
+      };
+
+      let modeKey = "478";
+      let running = false;
+      let timerId = null;
+      let cycle = 1;
+      let phaseIdx = 0;
+      let phaseStart = 0;
+      let chimeOn = true;
+      let noiseOn = false;
+      let audioCtx = null;
+      let noiseGain = null;
+
+      const phaseLabel = document.getElementById("phaseLabel");
+      const phaseCount = document.getElementById("phaseCount");
+      const phaseCue = document.getElementById("phaseCue");
+      const cycleStatus = document.getElementById("cycleStatus");
+      const orbRing = document.getElementById("orbRing");
+      const orbHalo = document.getElementById("orbHalo");
+      const startBtn = document.getElementById("startBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const chimeToggle = document.getElementById("chimeToggle");
+      const noiseToggle = document.getElementById("noiseToggle");
+      const dimToggle = document.getElementById("dimToggle");
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      }
+
+      function playChime(freq) {
+        if (!chimeOn) return;
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      }
+
+      function startBrownNoise() {
+        ensureAudio();
+        if (noiseGain) {
+          noiseGain.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.4);
+          return;
+        }
+        const bufSize = audioCtx.sampleRate * 4;
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.02 * white) / 1.02;
+          data[i] = last * 3.2;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 320;
+        noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        noiseGain.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.5);
+        src.connect(lp).connect(noiseGain).connect(audioCtx.destination);
+        src.start();
+      }
+
+      function stopBrownNoise() {
+        if (noiseGain && audioCtx) {
+          noiseGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+        }
+      }
+
+      function enterPhase() {
+        const pat = PATTERNS[modeKey];
+        const p = pat.phases[phaseIdx];
+        phaseStart = performance.now();
+        phaseLabel.textContent = p.label;
+        phaseCount.textContent = String(p.sec);
+        phaseCue.textContent = p.cue;
+        cycleStatus.textContent = `Cycle ${cycle} of ${pat.cycles} · ${pat.name} · Tap ring to dim page`;
+        orbRing.style.transition = `transform ${p.sec}s ease-in-out`;
+        orbHalo.style.transition = `transform ${p.sec}s ease-in-out`;
+        orbRing.style.transform = `scale(${p.scale})`;
+        orbHalo.style.transform = `scale(${p.scale + 0.06})`;
+        playChime(p.freq);
+      }
+
+      function tick() {
+        if (!running) return;
+        const pat = PATTERNS[modeKey];
+        const p = pat.phases[phaseIdx];
+        const elapsed = (performance.now() - phaseStart) / 1000;
+        const rem = Math.max(0, p.sec - elapsed);
+        phaseCount.textContent = String(Math.max(1, Math.ceil(rem)));
+        if (elapsed >= p.sec) {
+          phaseIdx++;
+          if (phaseIdx >= pat.phases.length) {
+            phaseIdx = 0;
+            cycle++;
+            if (cycle > pat.cycles) {
+              running = false;
+              clearInterval(timerId);
+              startBtn.textContent = "Start Again";
+              phaseLabel.textContent = "Settled";
+              phaseCount.textContent = "✓";
+              phaseCue.textContent = "Notice how much slower your breath feels now.";
+              cycleStatus.textContent = `${pat.cycles} cycles complete · Keep resting quietly`;
+              return;
+            }
+          }
+          enterPhase();
+        }
+      }
+
+      function resetAll() {
+        running = false;
+        clearInterval(timerId);
+        const pat = PATTERNS[modeKey];
+        cycle = 1;
+        phaseIdx = 0;
+        startBtn.textContent = "Start Breathing";
+        phaseLabel.textContent = "Ready";
+        phaseCount.textContent = String(pat.phases[0].sec);
+        phaseCue.textContent = "Settle your shoulders, then tap Start";
+        const totalSec = pat.phases.reduce((a, b) => a + b.sec, 0) * pat.cycles;
+        const m = Math.floor(totalSec / 60), s = totalSec % 60;
+        cycleStatus.textContent = `Cycle 1 of ${pat.cycles} · ~${m} min ${s} sec · Tap ring to dim page`;
+        orbRing.style.transition = "transform 0.4s ease";
+        orbHalo.style.transition = "transform 0.4s ease";
+        orbRing.style.transform = "scale(0.78)";
+        orbHalo.style.transform = "scale(0.76)";
+      }
+
+      startBtn.addEventListener("click", () => {
+        if (running) {
+          running = false;
+          clearInterval(timerId);
+          startBtn.textContent = "Resume";
+          phaseLabel.textContent = "Paused";
+          return;
+        }
+        ensureAudio();
+        if (cycle > PATTERNS[modeKey].cycles) resetAll();
+        running = true;
+        startBtn.textContent = "Pause";
+        enterPhase();
+        timerId = setInterval(tick, 120);
+      });
+
+      resetBtn.addEventListener("click", resetAll);
+
+      chimeToggle.addEventListener("click", () => {
+        chimeOn = !chimeOn;
+        chimeToggle.classList.toggle("on", chimeOn);
+        chimeToggle.textContent = chimeOn ? "Soft Chime: On" : "Soft Chime: Off";
+      });
+
+      noiseToggle.addEventListener("click", () => {
+        noiseOn = !noiseOn;
+        noiseToggle.classList.toggle("on", noiseOn);
+        noiseToggle.textContent = noiseOn ? "Brown Noise: On" : "Brown Noise: Off";
+        if (noiseOn) startBrownNoise(); else stopBrownNoise();
+      });
+
+      function toggleDim() {
+        const on = document.body.classList.toggle("dimmed");
+        dimToggle.classList.toggle("on", on);
+        dimToggle.textContent = on ? "Restore Brightness" : "Dim Page";
+      }
+      dimToggle.addEventListener("click", toggleDim);
+      document.getElementById("orbStage").addEventListener("click", toggleDim);
+
+      document.querySelectorAll(".mode-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          modeKey = btn.dataset.mode;
+          resetAll();
+        });
+      });
+
+      resetAll();
+    })();
+  </script>
+</body>
+</html>

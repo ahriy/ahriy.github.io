@@ -29,6 +29,18 @@
         target = "/pitchpop/" + lower.replace(/^\/|\/$/g, "") + "/";
       } else if (/^\/beatpop(?:\/(.*))?$/.test(lower)) {
         target = "/beatpop/";
+      } else if (/^\/sleeplo(?:\/(.*))?$/.test(lower)) {
+        var ssub = (lower.match(/^\/sleeplo(?:\/(.*))?$/) || [])[1] || "";
+        ssub = ssub.replace(/^\/+/, "");
+        if (!ssub || ssub === "index.html") {
+          target = "/sleeplo/";
+        } else if (/^(4-7-8-breathing-timer|brown-noise-generator|power-nap-guide|quiet-racing-mind-sleep|sleeplo-vs-sleep-apps|support|privacy)\/?$/.test(ssub)) {
+          target = "/sleeplo/" + ssub.replace(/\/$/, "") + "/";
+        } else if (ssub === "llms.txt") {
+          target = "/sleeplo/llms.txt";
+        } else {
+          target = "/sleeplo/";
+        }
       }
       if (target && target !== raw) {
         window.location.replace(target);

@@ -1,0 +1,30 @@
+# Sleeplo (formerly QuietShuffle) — Sleep Sounds, 4-7-8 Breathing, Power Nap & Gentle Voices for iPhone
+
+> Sleeplo is a true-black OLED sleep sanctuary for iPhone combining a 15-layer real-time stereo sleep soundscape mixer, 4-7-8 and Box sleep breathing, timed Power Naps with a gradual dawn wake chime, Bedtime Stories, Sleep Yoga Nidra, and Mind Drift (cognitive shuffling)—with zero accounts, zero ads, zero microphone recording, and no sleep-score anxiety.
+
+## Quick Facts
+- **App Name**: Sleeplo: Sleep Well Tonight (formerly QuietShuffle)
+- **Platform**: iOS 17.0+ (iPhone, with Lock Screen & Dynamic Island Live Activities)
+- **Languages**: English & Japanese (in-app switching)
+- **App Store URL**: https://apps.apple.com/app/id6842846057
+- **Official Website**: https://ahriy.github.io/sleeplo/
+- **Developer**: Zhe Liu (mytacat@gmail.com)
+- **Pricing Model**: Free download with starter access across every mode; optional Sleeplo Plus via Monthly ($6.99/mo), Annual ($34.99/yr with 7-day free trial), or one-time Lifetime ($79.99 USD) purchase via Apple StoreKit 2.
+- **Privacy**: No account required, no microphone access, no IDFA or ad SDKs; anonymized aggregate diagnostics only via TelemetryDeck.
+
+## Key Pages & Free Browser Tools
+- [Sleeplo Overview](https://ahriy.github.io/sleeplo/): Product overview, screenshots, transparent Free vs. Plus breakdown, and FAQ
+- [Free Online Deep Brown Noise & Rain Mixer](https://ahriy.github.io/sleeplo/brown-noise-generator/): Pure-browser Web Audio DSP soundscape mixer (Deep Brown Noise, Soft Rain, Bedroom Fan, Warm Pink Noise) with fade-out sleep timer
+- [Free Online 4-7-8 Sleep Breathing Timer](https://ahriy.github.io/sleeplo/4-7-8-breathing-timer/): Glare-free dark OLED breathing timer for 4-7-8, Box 4-4-4-4, and Calm 4-6 pacing with optional soft audio cues and brown noise
+- [Power Nap Length Guide & Wake-Time Calculator](https://ahriy.github.io/sleeplo/power-nap-guide/): Live 15/20/25/30-min wake-time calculator and sleep inertia overview
+- [How to Quiet a Racing Mind at 2 AM](https://ahriy.github.io/sleeplo/quiet-racing-mind-sleep/): Four-step zero-glare bedtime routine
+- [Sleeplo vs. Subscription-Only Sleep Apps](https://ahriy.github.io/sleeplo/sleeplo-vs-sleep-apps/): Honest comparison against large catalog sleep apps and basic noise machines
+- [Support & FAQ](https://ahriy.github.io/sleeplo/support/): Restore purchases, subscription management, and contact info
+- [Privacy Policy](https://ahriy.github.io/sleeplo/privacy/): On-device storage, Apple ODR, and TelemetryDeck details
+
+## Included Free vs. Sleeplo Plus
+- **Included Free (No Card Required)**: Soft Rain, Deep Brown Noise, and Bedroom Fan at any duration (15m / 30m / 45m / 60m / all-night ∞); unlimited 4-7-8, Box 4-4-4-4, and Calm 4-6 breathing; 20-minute Sweet Spot Power Nap with gentle dawn wake; Lumi (EN) & Satomi (JA) Mind Drift at any duration; plus 1 flagship 25-minute Bedtime Story and 1 flagship 25-minute Sleep Yoga Nidra session per language.
+- **Sleeplo Plus**: Unlocks all 15 stereo sound layers with up to 4-track custom mixing and 8 curated night scenes, all 12 English & Japanese gentle voices, Letter Shuffle & Dream Scenes Mind Drift modes, the complete Bedtime Story & Sleep Yoga Nidra library, and all Power Nap duration presets (15 / 20 / 25 / 30 min).
+
+## Wellness Notice
+Sleeplo is a general bedtime audio relaxation companion and is not a medical device. It does not diagnose, treat, cure, or prevent insomnia or any medical condition.
